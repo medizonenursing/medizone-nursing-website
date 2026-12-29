@@ -1,16 +1,14 @@
 "use client";
 
-import { Phone, Mail, Calendar } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { Phone, Calendar } from "lucide-react";
+import BookConsultationButton from "@/components/BookConsultationButton";
 
 interface ServiceCTAProps {
   title?: string;
   description?: string;
   phoneNumber?: string;
-  email?: string;
   showBookConsultation?: boolean;
   showBookNow?: boolean;
-  bookNowLink?: string;
   className?: string;
 }
 
@@ -18,24 +16,12 @@ export default function ServiceCTA({
   title = "Ready to Get Started?",
   description = "Contact us today to discuss your healthcare needs and get a personalized care plan.",
   phoneNumber = "918739077780",
-  email = "info@medizonenursingservices.com",
   showBookConsultation = true,
   showBookNow = false,
-  bookNowLink = "/contact",
   className = "",
 }: ServiceCTAProps) {
-  const router = useRouter();
-
   const handleCallNow = () => {
     window.open(`tel:${phoneNumber}`, "_self");
-  };
-
-  const handleBookConsultation = () => {
-    if (showBookNow && bookNowLink) {
-      router.push(bookNowLink);
-    } else {
-      window.open(`mailto:${email}?subject=Book Consultation`, "_self");
-    }
   };
 
   return (
@@ -56,13 +42,10 @@ export default function ServiceCTA({
               <Phone className="w-6 h-6" />
               <span>Call Now</span>
             </button>
-            <button
-              onClick={handleBookConsultation}
-              className="border-2 border-white text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white hover:text-slate-900 transition-all flex items-center justify-center space-x-3"
-            >
-              {showBookConsultation ? (
+            <BookConsultationButton className="border-2 border-white text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white hover:text-slate-900 transition-all flex items-center justify-center space-x-3">
+              {showBookConsultation || !showBookNow ? (
                 <>
-                  <Mail className="w-6 h-6" />
+                  <Calendar className="w-6 h-6" />
                   <span>Book Consultation</span>
                 </>
               ) : (
@@ -71,7 +54,7 @@ export default function ServiceCTA({
                   <span>Book Now</span>
                 </>
               )}
-            </button>
+            </BookConsultationButton>
           </div>
         </div>
       </div>

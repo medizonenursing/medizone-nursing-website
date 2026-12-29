@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   Phone,
@@ -18,14 +20,37 @@ import {
 } from "lucide-react";
 import ContactForm from "./Contactus";
 
-const Contact: React.FC = () => {
+interface ContactProps {
+  cityName?: string;
+  phone?: string;
+  secondaryPhone?: string;
+  email?: string;
+  address?: string;
+  source?: string;
+}
+
+const Contact: React.FC<ContactProps> = ({
+  cityName,
+  phone = "+91 8739077780",
+  secondaryPhone,
+  email = "info@medizonenursingservices.com",
+  address = "C-04, Indira Nagar, Lucknow-226016",
+  source = "Home Page",
+}) => {
   const [showAllAreas, setShowAllAreas] = React.useState(false);
+  const locationLabel = cityName ? ` in ${cityName}` : "";
+  const phoneParts = phone
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const primaryPhone = phoneParts[0] || phone;
+  const secondaryPhoneValue =
+    secondaryPhone || phoneParts[1] || "+91 9580594899";
   const contactMethods = [
     {
       icon: <Phone className="w-5 h-5 sm:w-6 sm:h-6" />,
       title: "Emergency Hotline",
-      primary: "+91-8739077780",
-      secondary: "+91-9580594899",
+      primary: primaryPhone + " , " + secondaryPhoneValue,
       description: "24/7 Emergency Response",
       color: "from-red-500 to-orange-500",
       bgColor: "from-red-50 to-orange-50",
@@ -34,8 +59,7 @@ const Contact: React.FC = () => {
     {
       icon: <Mail className="w-5 h-5 sm:w-6 sm:h-6" />,
       title: "Email Support",
-      primary: "info@medizonenursingservices.com",
-      secondary: "care@medizonenursingservices.com",
+      primary: email,
       description: "Response within 2 hours",
       color: "from-emerald-500 to-teal-500",
       bgColor: "from-emerald-50 to-teal-50",
@@ -44,8 +68,7 @@ const Contact: React.FC = () => {
     {
       icon: <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />,
       title: "Head Office",
-      primary: "C-04, Indira Nagar, Lucknow-226016",
-      secondary: "Gorakhpur-273001",
+      primary: address,
       description: "Visit us Mon-Fri 9AM-6PM",
       color: "from-blue-500 to-cyan-500",
       bgColor: "from-blue-50 to-cyan-50",
@@ -136,13 +159,13 @@ const Contact: React.FC = () => {
           <h2 className="mb-4 text-3xl font-black leading-tight sm:text-4xl lg:text-6xl text-slate-900 sm:mb-6 lg:mb-8">
             Let's Start Your
             <span className="block bg-[#ee7f1a] bg-clip-text text-transparent">
-              Healthcare Journey
+              Healthcare Journey{locationLabel}
             </span>
           </h2>
           <p className="max-w-2xl mx-auto text-base font-medium leading-relaxed sm:text-lg lg:text-xl text-slate-600 sm:max-w-3xl lg:max-w-4xl">
-            Ready to experience premium healthcare at home? Contact us today for
-            a consultation or to learn more about our comprehensive medical
-            services.
+            Ready to experience premium healthcare at home{locationLabel}?
+            Contact us today for a consultation or to learn more about our
+            comprehensive medical services.
           </p>
         </div>
 
@@ -164,6 +187,81 @@ const Contact: React.FC = () => {
             </div>
           ))}
         </div>
+
+
+        <div className="p-4 overflow-x-auto bg-white border shadow-xl rounded-3xl sm:p-6 lg:p-12 border-slate-200/50 sm:mb-16 lg:mb-20">
+          <div className="mb-4 text-center sm:mb-6 lg:mb-8">
+            <h3 className="mb-2 text-xl font-black sm:text-2xl lg:text-3xl text-slate-900 sm:mb-4">
+              Why Families Trust Medizone Nursing Services
+            </h3>
+            <p className="text-sm font-medium sm:text-base lg:text-lg text-slate-600">
+              Join 15,000+ satisfied families across India
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 sm:gap-6 lg:gap-8">
+            <div className="text-center group">
+              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-emerald-500 to-teal-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
+                <Shield className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+              </div>
+              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
+                Fully Licensed
+              </h4>
+              <p className="text-xs font-medium sm:text-sm text-slate-600">
+                All nurses, caretakers & doctors are certified, trained and
+                insured
+              </p>
+              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold rounded-full sm:mt-2 bg-emerald-100 text-emerald-700">
+                ISO Certified
+              </div>
+            </div>
+            <div className="text-center group">
+              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-blue-500 to-cyan-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
+                <Star className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+              </div>
+              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
+                5-Star Rated
+              </h4>
+              <p className="text-xs font-medium sm:text-sm text-slate-600">
+                98% Patient Satisfaction Rate
+              </p>
+              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold text-blue-700 bg-blue-100 rounded-full sm:mt-2">
+                10,000+ Reviews
+              </div>
+            </div>
+            <div className="text-center group">
+              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-purple-500 to-violet-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
+                <Heart className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+              </div>
+              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
+                Compassionate
+              </h4>
+              <p className="text-xs font-medium sm:text-sm text-slate-600">
+                Caring for 25,000+ families
+              </p>
+              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold text-purple-700 bg-purple-100 rounded-full sm:mt-2">
+                Family First
+              </div>
+            </div>
+            <div className="text-center group">
+              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-orange-500 to-red-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
+                <CheckCircle className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+              </div>
+              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
+                Reliable
+              </h4>
+              <p className="text-xs font-medium sm:text-sm text-slate-600">
+                7+ years of excellence
+              </p>
+              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold text-orange-700 bg-orange-100 rounded-full sm:mt-2">
+                Trusted Leader
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
 
         <div className="grid grid-cols-1 gap-6 mb-12 lg:grid-cols-3 sm:gap-8 lg:gap-12 sm:mb-16 lg:mb-20">
           <div className="space-y-6 lg:col-span-1 sm:space-y-8">
@@ -195,9 +293,6 @@ const Contact: React.FC = () => {
                           </div>
                           <p className="text-slate-700 font-bold hover:text-[#ee7f1a] transition-colors cursor-pointer text-sm sm:text-base">
                             {method.primary}
-                          </p>
-                          <p className="text-slate-600 hover:text-[#ee7f1a] transition-colors cursor-pointer text-sm">
-                            {method.secondary}
                           </p>
                           <p className="mt-2 text-xs font-medium sm:text-sm text-slate-500">
                             {method.description}
@@ -330,80 +425,10 @@ const Contact: React.FC = () => {
               </form>
             </div> */}
 
-            <ContactForm source="Home Page" />
+            <ContactForm source={source} defaultCity={cityName || ""} />
           </div>
         </div>
 
-        <div className="p-4 overflow-x-auto bg-white border shadow-xl rounded-3xl sm:p-6 lg:p-12 border-slate-200/50">
-          <div className="mb-4 text-center sm:mb-6 lg:mb-8">
-            <h3 className="mb-2 text-xl font-black sm:text-2xl lg:text-3xl text-slate-900 sm:mb-4">
-              Why Families Trust Medizone
-            </h3>
-            <p className="text-sm font-medium sm:text-base lg:text-lg text-slate-600">
-              Join 15,000+ satisfied families across India
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 sm:gap-6 lg:gap-8">
-            <div className="text-center group">
-              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-emerald-500 to-teal-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
-                <Shield className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
-              </div>
-              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
-                Fully Licensed
-              </h4>
-              <p className="text-xs font-medium sm:text-sm text-slate-600">
-                All nurses, caretakers & doctors are certified, trained and
-                insured
-              </p>
-              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold rounded-full sm:mt-2 bg-emerald-100 text-emerald-700">
-                ISO Certified
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-blue-500 to-cyan-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
-                <Star className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
-              </div>
-              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
-                5-Star Rated
-              </h4>
-              <p className="text-xs font-medium sm:text-sm text-slate-600">
-                98% Patient Satisfaction Rate
-              </p>
-              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold text-blue-700 bg-blue-100 rounded-full sm:mt-2">
-                10,000+ Reviews
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-purple-500 to-violet-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
-                <Heart className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
-              </div>
-              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
-                Compassionate
-              </h4>
-              <p className="text-xs font-medium sm:text-sm text-slate-600">
-                Caring for 25,000+ families
-              </p>
-              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold text-purple-700 bg-purple-100 rounded-full sm:mt-2">
-                Family First
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="flex items-center justify-center w-12 h-12 mx-auto mb-3 transition-transform shadow-lg bg-gradient-to-br from-orange-500 to-red-500 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl sm:mb-4 group-hover:scale-110">
-                <CheckCircle className="w-6 h-6 text-white sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
-              </div>
-              <h4 className="mb-1 text-sm font-black text-slate-900 sm:mb-2 sm:text-base lg:text-lg">
-                Reliable
-              </h4>
-              <p className="text-xs font-medium sm:text-sm text-slate-600">
-                7+ years of excellence
-              </p>
-              <div className="inline-block px-2 py-1 mt-1 text-xs font-bold text-orange-700 bg-orange-100 rounded-full sm:mt-2">
-                Trusted Leader
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

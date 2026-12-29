@@ -80,6 +80,57 @@ export const services: Service[] = [
     ],
   },
   {
+    id: "dementia-care-at-home",
+    title: "Dementia Care at Home",
+    url: "/services/dementia-care-at-home",
+    description:
+      "Trained caregivers support people living with dementia with personal care, safety supervision, daily routines, and companionship at home.",
+    icon: "Brain",
+    color: "bg-indigo-500",
+    features: [
+      "Personal Care",
+      "Safety Supervision",
+      "Daily Routines",
+      "Medication Reminders",
+      "Companionship",
+      "Mobility Support",
+    ],
+  },
+  {
+    id: "alzheimers-care-at-home",
+    title: "Alzheimer's Care at Home",
+    url: "/services/alzheimers-care-at-home",
+    description:
+      "Specialized Alzheimer's home care for memory support, medication reminders, wandering supervision, and a safer home environment.",
+    icon: "Brain",
+    color: "bg-violet-600",
+    features: [
+      "Memory Support",
+      "Medication Reminders",
+      "Home Safety",
+      "Wandering Supervision",
+      "Personal Care",
+      "Family Guidance",
+    ],
+  },
+  {
+    id: "parkinsons-care-at-home",
+    title: "Parkinson's Disease Care at Home",
+    url: "/services/parkinsons-care-at-home",
+    description:
+      "Home nursing and caregiver support for Parkinson's disease, including on-time medicines, mobility help, fall prevention, and daily living assistance.",
+    icon: "Activity",
+    color: "bg-amber-600",
+    features: [
+      "On-time Medicines",
+      "Mobility Assistance",
+      "Fall Prevention",
+      "Personal Care",
+      "Physiotherapy Support",
+      "Meal Assistance",
+    ],
+  },
+  {
     id: "physiotherapy",
     title: "Physiotherapy Services",
     url: "/services/physiotherapy",

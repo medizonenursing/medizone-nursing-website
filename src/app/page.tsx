@@ -1,77 +1,45 @@
 "use client";
 
-import { useState, useEffect, lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Slider from "@/components/Slider";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import WelcomeModal from "@/components/WelcomeModal";
-import CallToAction from "@/components/CallToAction";
-import PageSections from "@/components/PageSections";
-import { useModal } from "@/context/ModalContext";
-import {
-  Star,
-  Shield,
-  Clock,
-  Heart,
-  CheckCircle,
-  Calendar,
-  Phone,
-  ArrowRight,
-  Users,
-  Award,
-} from "lucide-react";
-import Review from "./review/page";
 import MobileHospitalMarquee from "@/components/HospitalsLayout";
 import TrustedReviewsSection from "@/components/TrustedReviewsSection";
 import HospitalCards from "@/components/DesktopHopitals";
+import OurHomeHealthcareHighlight from "@/components/OurHomeHealthcareHighlight";
+import HomeFaqSection, { homeFaqJsonLd } from "@/components/HomeFaqSection";
 
 // Lazy load heavy components
 const LazyCallToAction = lazy(() => import("@/components/CallToAction"));
 const LazyContact = lazy(() => import("@/components/Contact"));
 
 export default function Home() {
-  const { isModalOpen, closeModal } = useModal();
-
-  useEffect(() => {
-    // Check if user has seen the modal before
-    const hasSeenModal = localStorage.getItem("hasSeenWelcomeModal");
-
-    if (!hasSeenModal) {
-      // Show modal after a short delay
-      const timer = setTimeout(() => {
-        // The modal will be opened by the context
-        // We'll handle this differently
-      }, 2000); // Show after 2 seconds
-
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  const handleCloseModal = () => {
-    closeModal();
-    // Mark that user has seen the modal
-    localStorage.setItem("hasSeenWelcomeModal", "true");
-  };
-
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     name: "Medizone Nursing Services",
     description:
-      "Leading home healthcare provider in Uttar Pradesh offering 24/7 nursing care, patient care at home, male/female nurses, and elderly care services.",
+      "Home healthcare services and nursing services in Uttar Pradesh — patient care at home, elderly care, and Lucknow healthcare services. 24/7 support.",
     url: "https://medizonenursingservices.com",
     logo: "https://medizonenursingservices.com/logo.png",
     image: "https://medizonenursingservices.com/logo.png",
     telephone: "+918739077780",
-    email: "care@medizonenursing.com",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+918739077780",
+      url: "https://medizonenursingservices.com/contact",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "C-04, Gayatri Nagar, Indira Nagar",
+      streetAddress: "C-04, Narayan Nagar, Indira Nagar",
       addressLocality: "Lucknow",
       addressRegion: "Uttar Pradesh",
       postalCode: "226016",
@@ -175,6 +143,7 @@ export default function Home() {
       "https://x.com/medizonenursing",
       "https://www.instagram.com/medizone_nursing_services",
       "https://www.linkedin.com/company/medizone-nursing-services/",
+      "https://www.youtube.com/@MedizoneNursingServices",
     ],
   };
 
@@ -184,12 +153,19 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeFaqJsonLd()),
+        }}
+      />
       <main className="min-h-screen bg-white" role="main">
         <Header />
         <Slider />
         <Hero />
         <About />
         <WhyChooseUs />
+        <OurHomeHealthcareHighlight />
         <Services />
 
         <Suspense
@@ -386,6 +362,8 @@ export default function Home() {
           <LazyCallToAction />
         </Suspense>
 
+        <HomeFaqSection />
+
         <Suspense
           fallback={
             <div className="py-10 bg-white">
@@ -399,7 +377,6 @@ export default function Home() {
         </Suspense>
         <Footer />
       </main>
-      <WelcomeModal isOpen={isModalOpen} onClose={handleCloseModal} />
     </>
   );
 }

@@ -1,88 +1,77 @@
 import React from "react";
-import {
-  CheckCircle,
-  Star,
-  Shield,
-  Users,
-  Clock,
-  Heart,
-  Award,
-  Zap,
-  Target,
-  Stethoscope,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { CheckCircle, Award } from "lucide-react";
+
+const REASONS = [
+  {
+    title: "24/7 professional nursing care",
+    description:
+      "Round-the-clock home healthcare services and nursing services when your family needs them most.",
+  },
+  {
+    title: "Certified and experienced staff",
+    description:
+      "Patient care at home delivered by trained nurses and caregivers across Lucknow healthcare service areas.",
+  },
+  {
+    title: "Affordable services",
+    description:
+      "Quality nursing services and elderly care plans designed to fit your budget.",
+  },
+  {
+    title: "Quick response",
+    description:
+      "Fast coordination for urgent patient care at home and medical support in Uttar Pradesh.",
+  },
+];
 
 const WhyChooseUs: React.FC = () => {
-  const reasons = [
-    {
-      icon: <CheckCircle className="w-8 h-8" />,
-      title: "Certified Professionals",
-      description:
-        "All our Healthcare professionals like Nurses, Caretakers, Ayahs Doctors,& Physiotherapists are licensed, certified, and undergo continuous training",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]",
-    },
-    {
-      icon: <Star className="w-8 h-8" />,
-      title: "Personalized Care",
-      description:
-        "Customized care plans tailored to each patient's and elder's specific needs.",
-      color: "text-[#ee7f1a]",
-      bgColor: "bg-[#ee7f1a]",
-    },
-    {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Insurance & Safety",
-      description:
-        "Fully insured services with comprehensive safety protocols.",
-      color: "text-[#525fe1]",
-      bgColor: "bg-[#525fe1]",
-    },
-    {
-      icon: <Clock className="w-8 h-8" />,
-      title: "24/7 Availability",
-      description:
-        "Round-the-clock services with emergency response capabilities.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]",
-    },
-  ];
-
   return (
-    <section className="relative py-10 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section
+      className="relative py-10 bg-gradient-to-br from-gray-50 to-blue-50"
+      aria-labelledby="why-choose-medizone-heading"
+    >
       <div className="container px-4 mx-auto">
         <div className="mb-16 text-center">
-          <div className="inline-flex items-center space-x-2 bg-[#525fe1]/10 px-6 py-3 rounded-full text-sm font-semibold text-[#525fe1] mb-6">
-            <Award className="w-5 h-5" />
+          <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#525fe1]/10 to-[#ee7f1a]/10 px-6 py-3 rounded-full text-sm font-bold text-[#525fe1] mb-6 border border-[#525fe1]/20 shadow-sm">
+            <Award className="w-5 h-5" aria-hidden />
             <span>Why Choose Us</span>
           </div>
-          <h2 className="mb-6 text-4xl font-bold leading-tight text-gray-900 lg:text-6xl">
-            Trusted by
-            <span className="block text-[#525fe1]">Thousands</span>
+          <h2
+            id="why-choose-medizone-heading"
+            className="mb-6 text-3xl font-black leading-tight text-slate-900 md:text-4xl lg:text-5xl"
+          >
+            Why Choose Medizone Nursing Services?
           </h2>
-          <p className="max-w-2xl mx-auto text-xl text-gray-600">
-            Experience healthcare excellence with our proven track record
+          <p className="max-w-3xl mx-auto text-lg md:text-lg text-slate-600 font-medium leading-relaxed">
+            Providing trusted home healthcare and professional nursing services for families in need of compassionate in-home patient care across Lucknow, Gorakhpur, Kanpur, Prayagraj, Noida, Delhi NCR, Mumbai, Bengaluru, Kolkata, Rajasthan, and Gujarat.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {reasons.map((reason, index) => (
-            <div key={index} className="text-center group">
-              <div className="relative mb-6">
-                <div
-                  className={`${reason.bgColor} w-20 h-20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300 shadow-lg`}
-                >
-                  <div className="text-white">{reason.icon}</div>
-                </div>
+        <div className="grid gap-6 md:gap-8 md:grid-cols-2 max-w-5xl mx-auto">
+          {REASONS.map((reason, index) => (
+            <div
+              key={index}
+              className={`relative flex gap-5 p-6 sm:p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden group bg-gradient-to-br ${[
+                "from-emerald-500 to-teal-600 shadow-emerald-500/20",
+                "from-[#525fe1] to-blue-600 shadow-blue-500/20",
+                "from-purple-500 to-violet-600 shadow-purple-500/20",
+                "from-[#ee7f1a] to-orange-600 shadow-orange-500/20"
+              ][index]}`}
+            >
+              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay"></div>
+
+              <div className="relative shrink-0 w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-inner border border-white/20">
+                <CheckCircle className="w-7 h-7" aria-hidden />
               </div>
-              <h3 className="mb-3 text-xl font-bold text-gray-900">
-                {reason.title}
-              </h3>
-              <p className="leading-relaxed text-gray-600">
-                {reason.description}
-              </p>
+
+              <div className="relative text-white">
+                <h3 className="mb-3 text-xl font-bold group-hover:text-white/90 transition-colors duration-300">
+                  {reason.title}
+                </h3>
+                <p className="leading-relaxed text-white/90 text-sm sm:text-base font-medium">
+                  {reason.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

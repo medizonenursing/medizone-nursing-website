@@ -4,7 +4,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CareerButtons, { CareerCTAButtons } from "@/components/CareerButtons";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import CareerJobCard from "@/components/careers/CareerJobCard";
+import JobApplicationForm from "@/components/careers/JobApplicationForm";
+import TeamReviewsSlider from "@/components/careers/TeamReviewsSlider";
+import type { CareerJobItem } from "@/types/careers";
 import {
   Briefcase,
   Users,
@@ -22,27 +25,12 @@ import {
   Calendar,
   ArrowRight,
   TrendingUp,
-  MapPin,
-  Clock,
   GraduationCap,
-  DollarSign,
   Home,
   Clock4,
   IndianRupee,
 } from "lucide-react";
 // Removed react-icons import - using Lucide React instead
-
-export interface CareerJobItem {
-  id: number;
-  title: string;
-  department: string;
-  location: string;
-  type: string;
-  experience: string;
-  salary: string;
-  description: string;
-  urgent?: boolean;
-}
 
 export const metadata: Metadata = {
   title: "Careers - Medizone Nursing Services | Join Our Healthcare Team",
@@ -93,7 +81,7 @@ const CareersPage = async () => {
 
   const benefits = [
     {
-      icon: <IndianRupee  className="w-8 h-8" />,
+      icon: <IndianRupee className="w-8 h-8" />,
       title: "Competitive Salary",
       description:
         "Attractive compensation packages with performance-based incentives and regular appraisals.",
@@ -246,73 +234,7 @@ const CareersPage = async () => {
                   </div>
                 ) : (
                   jobList.map((job) => (
-                    <div
-                      key={job.id}
-                      className="relative p-8 transition-all duration-300 transform bg-white border shadow-xl rounded-3xl hover:shadow-3xl hover:-translate-y-2 border-slate-200/50 group"
-                    >
-                      {job.urgent && (
-                        <div className="absolute px-4 py-1 text-sm font-bold text-white bg-red-500 rounded-full -top-3 -right-3">
-                          Urgent
-                        </div>
-                      )}
-
-                      <div className="mb-6">
-                        <h3 className="text-2xl font-black text-slate-900 mb-2 group-hover:text-[#ee7f1a] transition-colors">
-                          {job.title}
-                        </h3>
-                        <p className="text-[#ee7f1a] font-bold text-lg">
-                          {job.department}
-                        </p>
-                      </div>
-
-                      <div className="mb-6 space-y-3">
-                        {job.location && (
-                          <div className="flex items-center space-x-3">
-                            <MapPin className="w-5 h-5 text-slate-500" />
-                            <span className="font-medium text-slate-600">
-                              {job.location}
-                            </span>
-                          </div>
-                        )}
-                        {job.type && (
-                          <div className="flex items-center space-x-3">
-                            <Clock className="w-5 h-5 text-slate-500" />
-                            <span className="font-medium text-slate-600">
-                              {job.type}
-                            </span>
-                          </div>
-                        )}
-                        {job.experience && (
-                          <div className="flex items-center space-x-3">
-                            <GraduationCap className="w-5 h-5 text-slate-500" />
-                            <span className="font-medium text-slate-600">
-                              {job.experience}
-                            </span>
-                          </div>
-                        )}
-                        {job.salary && (
-                          <div className="flex items-center space-x-3">
-                            <DollarSign className="w-5 h-5 text-slate-500" />
-                            <span className="font-medium text-slate-600">
-                              {job.salary}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      {job.description && (
-                        <p className="mb-6 font-medium leading-relaxed text-slate-600">
-                          {job.description}
-                        </p>
-                      )}
-
-                      <div className="space-y-4">
-                        <WhatsAppButton
-                          testName={job.title}
-                          testType="job position"
-                        />
-                      </div>
-                    </div>
+                    <CareerJobCard key={job.id} job={job} />
                   ))
                 )}
               </div>
@@ -412,130 +334,63 @@ const CareersPage = async () => {
             </div>
             {/* Employee Testimonials */}
             <div className="mb-20">
-              <div className="mb-12 text-center">
-                <h2 className="mb-4 text-4xl font-black text-slate-900">
+              <div className="mb-8 sm:mb-12 text-center px-1">
+                <h2 className="mb-4 text-3xl sm:text-4xl font-black text-slate-900">
                   What Our Team Says
                 </h2>
-                <p className="text-xl font-medium text-slate-600">
+                <p className="text-base sm:text-xl font-medium text-slate-600 mb-8">
                   Hear from our healthcare professionals
                 </p>
               </div>
 
-              <div className="grid gap-8 md:grid-cols-3">
-                <div className="p-8 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <div className="flex items-center mb-6">
-                    <div className="w-16 h-16 mr-4 overflow-hidden rounded-full">
-                      <img
-                        src="https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=400"
-                        alt="Nurse Sarah"
-                        className="object-cover w-full h-full"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900">
-                        Sarah Johnson
-                      </h4>
-                      <p className="text-sm text-slate-600">Registered Nurse</p>
-                      <div className="flex mt-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 text-yellow-400 fill-current"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="font-medium leading-relaxed text-slate-600">
-                    "Working at Medizone Nursing Services has been incredibly rewarding. The
-                    support from management and the opportunity to grow
-                    professionally while making a difference in patients' lives
-                    is amazing."
-                  </p>
-                </div>
-
-                <div className="p-8 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <div className="flex items-center mb-6">
-                    <div className="w-16 h-16 mr-4 overflow-hidden rounded-full">
-                      <img
-                        src="https://images.pexels.com/photos/4173210/pexels-photo-4173210.jpeg?auto=compress&cs=tinysrgb&w=400"
-                        alt="Dr. Michael"
-                        className="object-cover w-full h-full"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900">
-                        Dr. Michael Chen
-                      </h4>
-                      <p className="text-sm text-slate-600">Physiotherapist</p>
-                      <div className="flex mt-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 text-yellow-400 fill-current"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="font-medium leading-relaxed text-slate-600">
-                    "The flexible schedule and competitive benefits make this a
-                    great place to work. I love the autonomy and the chance to
-                    help patients in their own homes."
-                  </p>
-                </div>
-
-                <div className="p-8 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <div className="flex items-center mb-6">
-                    <div className="w-16 h-16 mr-4 overflow-hidden rounded-full">
-                      <img
-                        src="https://images.pexels.com/photos/4173258/pexels-photo-4173258.jpeg?auto=compress&cs=tinysrgb&w=400"
-                        alt="Maria Rodriguez"
-                        className="object-cover w-full h-full"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900">
-                        Maria Rodriguez
-                      </h4>
-                      <p className="text-sm text-slate-600">
-                        Nursing Attendant
-                      </p>
-                      <div className="flex mt-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 text-yellow-400 fill-current"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="font-medium leading-relaxed text-slate-600">
-                    "The training programs and career growth opportunities here
-                    are excellent. Management truly cares about employee
-                    development and well-being."
-                  </p>
-                </div>
-              </div>
+              <TeamReviewsSlider />
             </div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 bg-gradient-to-r from-[#ee7f1a] via-[#525fe1] to-[#1ba3e5] relative overflow-hidden">
-          <div className="absolute inset-0 bg-[#5360e2]"></div>
-          <div className="container relative z-10 px-4 mx-auto">
-            <div className="text-center text-white">
-              <h2 className="mb-8 text-4xl font-black lg:text-5xl">
-                Ready to Join Our Team?
-              </h2>
-              <p className="max-w-3xl mx-auto mb-10 text-xl font-medium opacity-90">
-                Start your healthcare career with us and be part of a team
-                that's making a real difference in people's lives.
-              </p>
-              <div className="flex flex-col justify-center gap-6 sm:flex-row">
-                <CareerCTAButtons />
+        <section className="py-24 bg-gradient-to-br from-[#1ba3e5] via-[#525fe1] to-[#0e176b] relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+          <div className="container relative z-10 px-4 mx-auto max-w-full">
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+              <div className="text-white lg:pr-8 min-w-0">
+                <h2 className="mb-6 text-3xl sm:text-4xl font-black lg:text-5xl leading-tight">
+                  Ready to Join Our Team?
+                </h2>
+                <p className="mb-10 text-base sm:text-xl font-medium opacity-90 leading-relaxed text-blue-50">
+                  Start your healthcare career with us and be part of a team
+                  that's making a real difference in people's lives. Apply directly using the form, or reach out to us.
+                </p>
+
+                <div className="space-y-4 sm:space-y-8 mb-12">
+                  <div className="flex items-center gap-3 sm:gap-5 bg-white/10 p-4 sm:p-5 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/15 transition-colors min-w-0">
+                    <div className="bg-[#ee7f1a] p-3 sm:p-3.5 rounded-xl shrink-0">
+                      <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs text-blue-200 font-bold uppercase tracking-widest mb-1">Call HR Directly</p>
+                      <a href="tel:+918739077780" className="block text-xl sm:text-2xl font-black hover:text-[#ee7f1a] transition-colors break-words">+91 87390 77780</a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 sm:gap-5 bg-white/10 p-4 sm:p-5 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/15 transition-colors min-w-0">
+                    <div className="bg-[#ee7f1a] p-3 sm:p-3.5 rounded-xl shrink-0">
+                      <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs text-blue-200 font-bold uppercase tracking-widest mb-1">Email Resume</p>
+                      <a href="mailto:info@medizonenursingservices.com" className="block text-sm sm:text-lg font-bold hover:text-[#ee7f1a] transition-colors break-all">info@medizonenursingservices.com</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-4">
+                  <CareerCTAButtons />
+                </div>
+              </div>
+
+              <div className="w-full max-w-lg mx-auto lg:mx-0 lg:ml-auto min-w-0">
+                <JobApplicationForm />
               </div>
             </div>
           </div>

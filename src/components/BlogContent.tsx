@@ -38,6 +38,7 @@ import {
   ChevronRight,
   Zap,
   Monitor,
+  X,
 } from "lucide-react";
 
 interface Category {
@@ -54,6 +55,7 @@ interface BlogPost {
   title: string;
   slug: string;
   shortDescription: string;
+  description?: string;
   image: string;
   image_url?: string;
   alt?: string;
@@ -81,6 +83,13 @@ interface CategoriesResponse {
   data: Category[];
 }
 
+const matchesSearchQuery = (post: BlogPost, query: string) => {
+  const normalizedQuery = query.toLowerCase();
+  return [post.title, post.shortDescription, post.description, post.category]
+    .filter(Boolean)
+    .some((value) => value!.toLowerCase().includes(normalizedQuery));
+};
+
 const BlogContent = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -97,6 +106,17 @@ const BlogContent = () => {
     has_prev: false,
   });
   const postsPerPage = 6;
+  const visibleCategories = categories.filter(
+    (category) => category.name.toLowerCase() !== "all",
+  );
+  const totalBlogCount =
+    visibleCategories.reduce((total, category) => total + category.count, 0) ||
+    pagination.total;
+  const activeCategory =
+    visibleCategories.find((category) => category.name === selectedCategory) ||
+    null;
+  const hasActiveFilters =
+    selectedCategory !== "All" || searchQuery.trim() !== "";
 
   // Function to get icon component by name
   const getIconComponent = (iconName: string) => {
@@ -139,19 +159,55 @@ const BlogContent = () => {
     const fetchBlogs = async () => {
       setLoading(true);
       try {
+        const trimmedSearch = searchQuery.trim();
         let url = `${apiUrl("api/blogs")}?page=${currentPage}&limit=${postsPerPage}`;
 
-        if (selectedCategory !== "All") {
-          const category = categories.find(
-            (cat) => cat.name === selectedCategory,
-          );
-          if (category) {
-            url = `${apiUrl("api/blogs/category/" + encodeURIComponent(category.slug))}?page=${currentPage}&limit=${postsPerPage}`;
+        if (activeCategory && trimmedSearch) {
+          const categoryUrl = `${apiUrl(
+            "api/blogs/category/" + encodeURIComponent(activeCategory.slug),
+          )}?page=1&limit=1000`;
+          const response = await fetch(categoryUrl);
+          const data: BlogResponse = await response.json();
+
+          if (data.success) {
+            const filteredBlogs = data.data.blogs.filter((post) =>
+              matchesSearchQuery(post, trimmedSearch),
+            );
+            const totalPages = Math.ceil(filteredBlogs.length / postsPerPage);
+            const pageStart = (currentPage - 1) * postsPerPage;
+
+            setBlogPosts(
+              filteredBlogs.slice(pageStart, pageStart + postsPerPage),
+            );
+            setPagination({
+              current_page: currentPage,
+              per_page: postsPerPage,
+              total: filteredBlogs.length,
+              total_pages: totalPages,
+              has_next: currentPage < totalPages,
+              has_prev: currentPage > 1,
+            });
           }
+
+          return;
         }
 
-        if (searchQuery) {
-          url = `${apiUrl("api/blogs/search")}?q=${encodeURIComponent(searchQuery)}&page=${currentPage}&limit=${postsPerPage}`;
+        if (activeCategory) {
+          url = `${apiUrl("api/blogs/category/" + encodeURIComponent(activeCategory.slug))}?page=${currentPage}&limit=${postsPerPage}`;
+        }
+
+        if (trimmedSearch) {
+          const searchParams = new URLSearchParams({
+            q: trimmedSearch,
+            page: currentPage.toString(),
+            limit: postsPerPage.toString(),
+          });
+
+          if (activeCategory) {
+            searchParams.set("category", activeCategory.slug);
+          }
+
+          url = `${apiUrl("api/blogs/search")}?${searchParams.toString()}`;
         }
 
         const response = await fetch(url);
@@ -169,7 +225,8 @@ const BlogContent = () => {
     };
 
     fetchBlogs();
-  }, [currentPage, selectedCategory, searchQuery, categories]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPage, searchQuery, selectedCategory]);
 
   // Remove the hardcoded blogPosts array - now using dynamic data from API
 
@@ -188,6 +245,12 @@ const BlogContent = () => {
 
   const handleSearchChange = (query: string) => {
     setSearchQuery(query);
+    setCurrentPage(1);
+  };
+
+  const clearFilters = () => {
+    setSelectedCategory("All");
+    setSearchQuery("");
     setCurrentPage(1);
   };
 
@@ -237,7 +300,18 @@ const BlogContent = () => {
               <h3 className="text-lg font-bold text-slate-900">
                 Quick Filters
               </h3>
-              <Filter className="w-5 h-5 text-slate-400" />
+              {hasActiveFilters ? (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 transition-all hover:bg-[#ee7f1a] hover:text-white"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Clear</span>
+                </button>
+              ) : (
+                <Filter className="w-5 h-5 text-slate-400" />
+              )}
             </div>
 
             {/* Search Bar */}
@@ -255,15 +329,29 @@ const BlogContent = () => {
             {/* Compact Category Filter */}
             <div>
               <div className="flex flex-wrap gap-1.5">
-                {categories.slice(0, 6).map((category) => (
+                <button
+                  type="button"
+                  onClick={() => handleCategoryChange("All")}
+                  className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-all ${selectedCategory === "All"
+                      ? "bg-[#ee7f1a] text-white shadow-md"
+                      : "text-slate-600 bg-slate-100 hover:bg-slate-200"
+                    }`}
+                >
+                  <BookOpen className="w-5 h-5" />
+                  <span className="font-medium">All</span>
+                  <span className="bg-white/20 px-1.5 py-0.5 rounded-full text-xs">
+                    {totalBlogCount}
+                  </span>
+                </button>
+
+                {visibleCategories.slice(0, 5).map((category) => (
                   <button
                     key={category.id}
                     onClick={() => handleCategoryChange(category.name)}
-                    className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-all ${
-                      selectedCategory === category.name
+                    className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-all ${selectedCategory === category.name
                         ? "bg-[#ee7f1a] text-white shadow-md"
                         : "text-slate-600 bg-slate-100 hover:bg-slate-200"
-                    }`}
+                      }`}
                   >
                     {getIconComponent(category.icon)}
                     <span className="font-medium">{category.name}</span>
@@ -275,18 +363,17 @@ const BlogContent = () => {
               </div>
 
               {/* Show more categories if needed */}
-              {categories.length > 6 && (
+              {visibleCategories.length > 5 && (
                 <div className="mt-2">
                   <div className="flex flex-wrap gap-1.5">
-                    {categories.slice(6).map((category) => (
+                    {visibleCategories.slice(5).map((category) => (
                       <button
                         key={category.id}
                         onClick={() => handleCategoryChange(category.name)}
-                        className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-all ${
-                          selectedCategory === category.name
+                        className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-all ${selectedCategory === category.name
                             ? "bg-[#ee7f1a] text-white shadow-md"
                             : "text-slate-600 bg-slate-100 hover:bg-slate-200"
-                        }`}
+                          }`}
                       >
                         {getIconComponent(category.icon)}
                         <span className="font-medium">{category.name}</span>
@@ -307,9 +394,21 @@ const BlogContent = () => {
           <div className="hidden lg:block lg:col-span-1">
             {/* Search */}
             <div className="bg-white rounded-2xl shadow-xl border border-slate-200/50 p-6 mb-6">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">
-                Search Articles
-              </h3>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h3 className="text-lg font-bold text-slate-900">
+                  Search Articles
+                </h3>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 transition-all hover:bg-[#ee7f1a] hover:text-white"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Clear</span>
+                  </button>
+                )}
+              </div>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                 <input
@@ -324,30 +423,62 @@ const BlogContent = () => {
 
             {/* Categories */}
             <div className="bg-white rounded-2xl shadow-xl border border-slate-200/50 p-6 mb-6">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">
-                Categories
-              </h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold text-slate-900">
+                  Categories
+                </h3>
+                {selectedCategory !== "All" && (
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("All")}
+                    className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 transition-all hover:bg-[#ee7f1a] hover:text-white"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Clear</span>
+                  </button>
+                )}
+              </div>
               <div className="space-y-2">
-                {categories.map((category) => (
+                <button
+                  type="button"
+                  onClick={() => handleCategoryChange("All")}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${selectedCategory === "All"
+                      ? "bg-[#ee7f1a] text-white border border-[#ee7f1a] shadow-lg"
+                      : "text-slate-700 hover:bg-slate-50"
+                    }`}
+                >
+                  <div className="flex items-center space-x-3">
+                    <BookOpen className="w-5 h-5" />
+                    <span className="font-bold">All</span>
+                  </div>
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${selectedCategory === "All"
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-100 text-slate-600"
+                      }`}
+                  >
+                    {totalBlogCount}
+                  </span>
+                </button>
+
+                {visibleCategories.map((category) => (
                   <button
                     key={category.id}
                     onClick={() => handleCategoryChange(category.name)}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${
-                      selectedCategory === category.name
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${selectedCategory === category.name
                         ? "bg-[#ee7f1a] text-white border border-[#ee7f1a] shadow-lg"
                         : "text-slate-700 hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center space-x-3">
                       {getIconComponent(category.icon)}
                       <span className="font-bold">{category.name}</span>
                     </div>
                     <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        selectedCategory === category.name
+                      className={`px-2 py-1 rounded-full text-xs font-medium ${selectedCategory === category.name
                           ? "bg-white/20 text-white"
                           : "bg-slate-100 text-slate-600"
-                      }`}
+                        }`}
                     >
                       {category.count}
                     </span>
@@ -401,9 +532,24 @@ const BlogContent = () => {
                   </p>
                 </div>
                 <div className="mt-4 sm:mt-0">
-                  <div className="flex items-center space-x-2 text-sm text-slate-500">
-                    <Filter className="w-4 h-4" />
-                    <span>Filtered by: {selectedCategory}</span>
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500">
+                    <div className="flex items-center space-x-2">
+                      <Filter className="w-4 h-4" />
+                      <span>
+                        Filtered by: {selectedCategory}
+                        {searchQuery.trim() ? `, "${searchQuery.trim()}"` : ""}
+                      </span>
+                    </div>
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={clearFilters}
+                        className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 transition-all hover:bg-[#ee7f1a] hover:text-white"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        <span>Clear</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -507,11 +653,10 @@ const BlogContent = () => {
                       <button
                         key={page}
                         onClick={() => handlePageChange(page)}
-                        className={`px-3 py-2 rounded-2xl border transition-all ${
-                          pagination.current_page === page
+                        className={`px-3 py-2 rounded-2xl border transition-all ${pagination.current_page === page
                             ? "bg-[#ee7f1a] text-white border-[#ee7f1a] shadow-lg"
                             : "border-slate-300 text-slate-700 hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         {page}
                       </button>
@@ -579,13 +724,12 @@ const BlogContent = () => {
                                 : null
                             }
                             disabled={page === "..."}
-                            className={`px-3 py-2 rounded-2xl border transition-all ${
-                              page === currentPage
+                            className={`px-3 py-2 rounded-2xl border transition-all ${page === currentPage
                                 ? "bg-[#ee7f1a] text-white border-[#ee7f1a] shadow-lg"
                                 : page === "..."
                                   ? "border-transparent text-slate-400 cursor-default"
                                   : "border-slate-300 text-slate-700 hover:bg-slate-50"
-                            }`}
+                              }`}
                           >
                             {page}
                           </button>

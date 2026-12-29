@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
-import { locationsData } from "@/data/locations";
+import { fetchPublicLocations } from "@/lib/api";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://medizonenursingservices.com";
+  const locations = await fetchPublicLocations();
 
   // Static pages
   const staticPages = [
@@ -78,6 +79,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "rehabilitation-services",
     "icu-setup-at-home",
     "doctor-consultation",
+    "dementia-care-at-home",
+    "alzheimers-care-at-home",
+    "parkinsons-care-at-home",
   ].map((service) => ({
     url: `${baseUrl}/services/${service}`,
     lastModified: new Date(),
@@ -86,12 +90,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Location pages
-  const locationPages = locationsData.map((location) => ({
-    url: `${baseUrl}/locations/${location.id}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: location.isMain ? 0.9 : 0.8,
-  }));
+  const locationPages = locations.flatMap((location) => {
+    const city = {
+      url: `${baseUrl}/locations/${location.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: location.isMain ? 0.9 : 0.8,
+    };
+    const branches = (location.branches || []).map((branch) => ({
+      url: `${baseUrl}/locations/${location.slug}/${branch.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    }));
+    return [city, ...branches];
+  });
 
   // Blog pages (if you have them)
   const blogPages = [

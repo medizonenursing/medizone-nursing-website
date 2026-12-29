@@ -163,18 +163,13 @@ export default function ReviewsCarousel() {
               >
                 <div className="p-6 transition-all duration-300 border rounded-2xl backdrop-blur-sm border-white/10 hover:bg-white/10 hover:scale-[1.02] shadow-lg">
                   {/* Header */}
-                  <div className="flex items-center mb-4">
-                    <div
-                      className="relative mr-4 flex h-12 w-12 flex-shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-blue-600"
-                      role="img"
-                      aria-label={review.name ? undefined : "Reviewer avatar"}
-                    >
-                      <span
-                        className="absolute inset-0 flex items-center justify-center text-lg font-bold text-white"
-                        aria-hidden={!!review.photo}
-                      >
+                  <div className="flex items-start mb-4">
+                    {/* Avatar */}
+                    <div className="relative mr-4 flex h-12 w-12 flex-shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-blue-600">
+                      <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-white">
                         {review.name?.trim().charAt(0)?.toUpperCase() || "?"}
                       </span>
+
                       {review.photo && (
                         <img
                           src={
@@ -182,39 +177,42 @@ export default function ReviewsCarousel() {
                               ? review.photo
                               : apiUrl(review.photo.replace(/^\//, ""))
                           }
-                          alt=""
-                          width={48}
-                          height={48}
-                          loading="lazy"
+                          alt={review.name}
                           className="relative z-10 h-full w-full object-cover"
                           onError={(e) => {
-                            const el = e.currentTarget;
-                            el.style.display = "none";
+                            e.currentTarget.style.display = "none";
                           }}
                         />
                       )}
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-base font-semibold text-white truncate">
+
+                    {/* Name + Stars + Location */}
+                    <div className="flex flex-col flex-1">
+
+                      {/* ✅ Full Name (no truncate) */}
+                      <h4 className="text-base font-semibold text-white leading-tight break-words">
                         {review.name}
                       </h4>
+
+                      {/* ⭐ Stars BELOW name */}
+                      <div className="flex mt-1">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${i < (review.rating ?? 5)
+                              ? "text-yellow-400 fill-current"
+                              : "text-slate-500"
+                              }`}
+                          />
+                        ))}
+                      </div>
+
+                      {/* 📍 Location */}
                       {review.location && (
-                        <p className="text-sm text-slate-300 truncate">
+                        <p className="text-sm text-slate-300 mt-1 break-words">
                           {review.location}
                         </p>
                       )}
-                    </div>
-                    <div className="flex ml-auto flex-shrink-0">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-4 h-4 ${
-                            i < (review.rating ?? 5)
-                              ? "text-yellow-400 fill-current"
-                              : "text-slate-500"
-                          }`}
-                        />
-                      ))}
                     </div>
                   </div>
 
@@ -238,11 +236,10 @@ export default function ReviewsCarousel() {
             <button
               key={index}
               onClick={() => setCurrentIndex(index % allReviews.length)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                index === currentIndex
-                  ? "bg-[#ee7f1a] scale-125"
-                  : "bg-slate-400 hover:bg-slate-500"
-              }`}
+              className={`w-3 h-3 rounded-full transition-all ${index === currentIndex
+                ? "bg-[#ee7f1a] scale-125"
+                : "bg-slate-400 hover:bg-slate-500"
+                }`}
             />
           ))}
         </div>

@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServicesSidebar from "@/components/ServicesSidebar";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   CheckCircle,
   Users,
@@ -319,7 +320,13 @@ export default function InjectionOnCallPage() {
           </div>
         </section>
 
-                {/* CTA Section */}
+                {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="injection-on-call"
+          serviceName="Injection/IV Infusion & On-Call Services"
+        />
+
+        {/* CTA Section */}
         <ServiceCTA 
           title="Ready to Get Started?"
           description="Contact us today to discuss your healthcare needs and get a

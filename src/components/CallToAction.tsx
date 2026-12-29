@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -15,10 +17,11 @@ import {
   Train,
   GraduationCap,
 } from "lucide-react";
-import { locationsData } from "@/data/locations";
+import { usePublicLocations } from "@/hooks/usePublicLocations";
 
 const CallToAction: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState("");
+  const cmsLocations = usePublicLocations();
 
   // Icon mapping for dynamic icons
   const iconMap = {
@@ -36,16 +39,16 @@ const CallToAction: React.FC = () => {
   };
 
   // Convert locations data to cities format for the component
-  const cities = locationsData.map((location) => {
+  const cities = cmsLocations.map((location) => {
     const IconComponent =
-      iconMap[location.icon as keyof typeof iconMap] || Landmark;
+      iconMap[(location as { icon?: string }).icon as keyof typeof iconMap] || Landmark;
 
     return {
-      name: location.displayName,
+      name: location.displayName || location.name,
       icon: <IconComponent className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: location.color,
-      desc: location.desc,
-      href: `/locations/${location.id}`,
+      color: "from-blue-500 to-cyan-500",
+      desc: location.state,
+      href: `/locations/${location.slug}`,
     };
   });
 

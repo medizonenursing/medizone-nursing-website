@@ -5,7 +5,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
-import { locationsData } from "@/data/locations";
+import { allLocationServices } from "@/data/locations";
+import { usePublicLocations } from "@/hooks/usePublicLocations";
 import {
   MapPin,
   Phone,
@@ -23,6 +24,7 @@ import {
 
 const LocationsPage = () => {
   const [selectedState, setSelectedState] = useState("All");
+  const locationsData = usePublicLocations();
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -41,29 +43,22 @@ const LocationsPage = () => {
     },
   };
 
-  // Convert locations data to the format expected by this component
   const locations = locationsData.map((location) => ({
     city: location.name,
     state: location.state,
     isMain: location.isMain,
     phone: location.phone,
     email: location.email,
-    address: location.address,
-    services: location.services.slice(0, 4), // Show first 4 services
-    rating: location.rating,
-    reviews: location.reviews,
-    slug: location.id,
+    address: location.address || location.primaryBranch?.address || "",
+    services: allLocationServices.slice(0, 4),
+    rating: 4.7,
+    reviews: 100,
+    slug: location.slug,
   }));
 
   const states = [
     "All",
-    "Uttar Pradesh",
-    "Delhi",
-    "Haryana",
-    "Maharashtra",
-    "Karnataka",
-    "Tamil Nadu",
-    "Telangana",
+    ...Array.from(new Set(locationsData.map((l) => l.state))),
   ];
 
   const filteredLocations =
@@ -83,12 +78,12 @@ const LocationsPage = () => {
       description: "Round-the-clock nursing care at your home",
     },
     {
-      icon: <Activity className="w-8 h-8" />,
+      icon: <img src="/icons/physical-therapy.png" alt="Physiotherapy" className="w-11 h-11 sm:w-13 sm:h-13 invert brightness-0" aria-hidden />,
       title: "Physiotherapy",
       description: "Professional physiotherapy services",
     },
     {
-      icon: <Shield className="w-8 h-8" />,
+      icon: <img src="/icons/surgery-room.png" alt="Surgery Room" className="w-11 h-11 sm:w-13 sm:h-13 invert brightness-0" aria-hidden />,
       title: "Medical Equipment",
       description: "Rental and sales of medical equipment",
     },

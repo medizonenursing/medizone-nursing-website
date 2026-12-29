@@ -14,31 +14,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://medizonenursingservices.com";
+
 export const metadata: Metadata = {
-  title: "Medizone Nursing Services - Best Home Healthcare in Uttar Pradesh",
+  title: "Best Home Healthcare Services in Uttar Pradesh | Medizone",
   description:
-    "Leading home healthcare provider in Uttar Pradesh offering 24/7 nursing care, patient care at home, male/female nurses, and elderly care services. ISO certified, licensed professionals serving Lucknow, Gorakhpur, Kanpur, Allahabad, and Noida.",
+    "Get 24/7 home healthcare services in Uttar Pradesh. Expert nurses, patient care, elderly care & medical support at home. Book now!",
   keywords: [
-    "home healthcare",
+    "home healthcare services",
     "nursing services",
     "patient care at home",
-    "male female nurses",
-    "elderly care",
-    "medical care at home",
+    "Lucknow healthcare services",
     "Uttar Pradesh",
+    "home nursing",
+    "elderly care",
+    "24/7 nursing care",
     "Lucknow",
     "Gorakhpur",
     "Kanpur",
-    "Allahabad",
+    "Prayagraj",
     "Noida",
-    "24/7 nursing care",
-    "certified nurses",
-    "home medical services",
-    "healthcare provider",
-    "nursing agency",
-    "patient care services",
-    "medical assistance",
-    "home care nursing",
+    "Delhi-NCR",
+    "Medizone",
   ],
   authors: [{ name: "Medizone Nursing Services" }],
   creator: "Medizone Nursing Services",
@@ -48,15 +45,18 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://medizonenursingservices.com"),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
+    languages: {
+      "en-IN": `${siteUrl}/`,
+    },
   },
   openGraph: {
-    title: "Medizone Nursing Services - Best Home Healthcare in Uttar Pradesh",
+    title: "Best Home Healthcare Services in Uttar Pradesh | Medizone",
     description:
-      "Leading home healthcare provider in Uttar Pradesh offering 24/7 nursing care, patient care at home, male/female nurses, and elderly care services. ISO certified, licensed professionals.",
-    url: "https://medizonenursing.com",
+      "Get 24/7 home healthcare services in Uttar Pradesh. Expert nurses, patient care, elderly care & medical support at home. Book now!",
+    url: siteUrl,
     siteName: "Medizone Nursing Services",
     images: [
       {
@@ -66,14 +66,14 @@ export const metadata: Metadata = {
         alt: "Medizone Nursing Services Logo",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medizone Nursing Services - Best Home Healthcare in Uttar Pradesh",
+    title: "Best Home Healthcare Services in Uttar Pradesh | Medizone Nursing Services",
     description:
-      "Leading home healthcare provider in Uttar Pradesh offering 24/7 nursing care, patient care at home, male/female nurses, and elderly care services.",
+      "Get 24/7 home healthcare services in Uttar Pradesh. Expert nurses, patient care, elderly care & medical support at home. Book now!",
     images: ["/logo.png"],
   },
   robots: {
@@ -102,6 +102,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link
+          rel="alternate"
+          hrefLang="en-in"
+          href={`${siteUrl}/`}
+        />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/logo.png" />
         <meta name="theme-color" content="#525fe1" />

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSections from "@/components/PageSections";
+import BookConsultationButton from "@/components/BookConsultationButton";
 import {
   Stethoscope,
   Users,
@@ -177,6 +178,51 @@ const ServicesPage = () => {
       ],
       color: "bg-orange-500",
       url: "/services/elder-senior-citizens-caretaker",
+    },
+    {
+      icon: <Brain className="w-12 h-12" />,
+      title: "Dementia Care at Home",
+      description:
+        "Trained caregivers support people living with dementia with personal care, safety supervision, daily routines, and companionship in a familiar home.",
+      features: [
+        "Personal Care",
+        "Safety Supervision",
+        "Daily Routines",
+        "Medication Reminders",
+        "Companionship",
+      ],
+      color: "bg-indigo-500",
+      url: "/services/dementia-care-at-home",
+    },
+    {
+      icon: <Brain className="w-12 h-12" />,
+      title: "Alzheimer's Care at Home",
+      description:
+        "Specialized Alzheimer's home care for memory support, medication reminders, wandering supervision, and a safer home environment.",
+      features: [
+        "Memory Support",
+        "Medication Reminders",
+        "Home Safety",
+        "Wandering Supervision",
+        "Personal Care",
+      ],
+      color: "bg-violet-600",
+      url: "/services/alzheimers-care-at-home",
+    },
+    {
+      icon: <Activity className="w-12 h-12" />,
+      title: "Parkinson's Disease Care at Home",
+      description:
+        "Home nursing and caregiver support for Parkinson's disease, including on-time medicines, mobility help, fall prevention, and daily living assistance.",
+      features: [
+        "On-time Medicines",
+        "Mobility Assistance",
+        "Fall Prevention",
+        "Personal Care",
+        "Physiotherapy Support",
+      ],
+      color: "bg-amber-600",
+      url: "/services/parkinsons-care-at-home",
     },
     {
       icon: <ActivityIcon className="w-12 h-12" />,
@@ -755,14 +801,11 @@ const ServicesPage = () => {
                 <span>Call Now</span>
               </a>
 
-              <Link
-                href="/contact"
-                className="group bg-[#525fe1] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto"
-              >
+              <BookConsultationButton className="group bg-[#525fe1] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto">
                 <Calendar className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
                 <span>Book Consultation</span>
                 <ArrowRight className="w-4 h-4 transition-transform sm:w-5 sm:h-5 lg:w-6 lg:h-6 group-hover:translate-x-1" />
-              </Link>
+              </BookConsultationButton>
             </div>
 
             <div className="mt-6 text-center sm:mt-8">

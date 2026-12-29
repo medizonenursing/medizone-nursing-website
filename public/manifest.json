@@ -1,6 +1,6 @@
 {
   "name": "Medizone Nursing Services",
-  "short_name": "Medizone",
+  "short_name": "Medizone Nursing Services",
   "description": "Leading home healthcare provider in Uttar Pradesh offering 24/7 nursing care, patient care at home, male/female nurses, and elderly care services.",
   "start_url": "/",
   "display": "standalone",
@@ -9,7 +9,11 @@
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en",
-  "categories": ["health", "medical", "business"],
+  "categories": [
+    "health",
+    "medical",
+    "business"
+  ],
   "icons": [
     {
       "src": "/logo.png",
@@ -46,4 +50,4 @@
       ]
     }
   ]
-} 
+}

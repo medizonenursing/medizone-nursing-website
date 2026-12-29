@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSections from "@/components/PageSections";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   Activity,
   CheckCircle,
@@ -299,7 +300,13 @@ const LabTestsPage = () => {
           </div>
         </section>
 
-                {/* CTA Section */}
+                {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="lab-tests"
+          serviceName="Lab Tests"
+        />
+
+        {/* CTA Section */}
         <ServiceCTA 
           title="Ready to Book Your Lab Test?"
           description="Contact us today to schedule your lab test appointment and get comprehensive health monitoring at home."

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import {
   Stethoscope,
@@ -51,7 +52,7 @@ import {
       "Healing progress tracking",
     ],
     duration: "30-45 minutes",
-    price: "₹500-800 per visit",
+    price: "₹700-1500 per visit",
     urgent: true,
   },
   {
@@ -69,7 +70,7 @@ import {
       "Vital signs monitoring",
     ],
     duration: "20-30 minutes",
-    price: "₹400-600 per visit",
+    price: "₹700-1500 per visit",
     urgent: true,
   },
   {
@@ -87,7 +88,7 @@ import {
       "Emergency care",
     ],
     duration: "45-60 minutes",
-    price: "₹800-1200 per visit",
+    price: "₹700-1500 per visit",
     urgent: true,
   },
   {
@@ -105,7 +106,7 @@ import {
       "Patient education",
     ],
     duration: "30-40 minutes",
-    price: "₹600-900 per visit",
+    price: "₹700-1500 per visit",
     urgent: false,
   },
   {
@@ -123,7 +124,7 @@ import {
       "Patient comfort care",
     ],
     duration: "25-35 minutes",
-    price: "₹500-750 per visit",
+    price: "₹700-1500 per visit",
     urgent: false,
   },
   {
@@ -141,7 +142,7 @@ import {
       "Complication prevention",
     ],
     duration: "15-25 minutes",
-    price: "₹300-500 per visit",
+    price: "₹700-1500 per visit",
     urgent: true,
   },
 ];
@@ -309,6 +310,12 @@ export default function OnCallServices() {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      <ServiceFAQ
+        serviceId="on-call-services"
+        serviceName="On Call Services"
+      />
 
       {/* CTA Section */}
       <ServiceCTA

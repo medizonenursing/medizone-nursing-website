@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import {
@@ -18,100 +20,27 @@ import {
   Train,
   GraduationCap,
 } from "lucide-react";
+import BookConsultationButton from "@/components/BookConsultationButton";
+import { usePublicLocations } from "@/hooks/usePublicLocations";
 
 const PageSections: React.FC = () => {
-  const locations = [
-    {
-      name: "Lucknow",
-      icon: <Landmark className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-blue-500 to-cyan-500",
-      href: "/locations/lucknow",
-    },
-    {
-      name: "Gorakhpur",
-      icon: <Mountain className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-green-500 to-emerald-500",
-      href: "/locations/gorakhpur",
-    },
-    {
-      name: "Kanpur",
-      icon: <Factory className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-purple-500 to-violet-500",
-      href: "/locations/kanpur",
-    },
-    {
-      name: "Allahabad",
-      icon: <Heart className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-pink-500 to-rose-500",
-      href: "/locations/allahabad",
-    },
-    {
-      name: "Noida",
-      icon: <Building2 className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-orange-500 to-red-500",
-      href: "/locations/noida",
-    },
-    {
-      name: "Delhi",
-      icon: <Landmark className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-indigo-500 to-blue-500",
-      href: "/locations/delhi",
-    },
-    {
-      name: "Greater Noida",
-      icon: <Building className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-teal-500 to-cyan-500",
-      href: "/locations/greater-noida",
-    },
-    {
-      name: "Faridabad",
-      icon: <Factory className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-yellow-500 to-orange-500",
-      href: "/locations/faridabad",
-    },
-    {
-      name: "Ghaziabad",
-      icon: <Building2 className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-red-500 to-pink-500",
-      href: "/locations/ghaziabad",
-    },
-    {
-      name: "Gurgaon",
-      icon: <Briefcase className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-blue-500 to-indigo-500",
-      href: "/locations/gurgaon",
-    },
-    {
-      name: "Dehradun",
-      icon: <Mountain className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-green-500 to-teal-500",
-      href: "/locations/dehradun",
-    },
-    {
-      name: "Mohali",
-      icon: <TreePine className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-purple-500 to-pink-500",
-      href: "/locations/mohali",
-    },
-    {
-      name: "Mumbai",
-      icon: <Plane className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-orange-500 to-yellow-500",
-      href: "/locations/mumbai",
-    },
-    {
-      name: "Nagpur",
-      icon: <Train className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-red-500 to-orange-500",
-      href: "/locations/nagpur",
-    },
-    {
-      name: "Chandigarh",
-      icon: <GraduationCap className="w-6 h-6 sm:w-8 sm:h-8" />,
-      color: "from-blue-500 to-purple-500",
-      href: "/locations/chandigarh",
-    },
+  const cmsLocations = usePublicLocations();
+  const palette = [
+    { icon: <Landmark className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-blue-500 to-cyan-500" },
+    { icon: <Mountain className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-green-500 to-emerald-500" },
+    { icon: <Factory className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-purple-500 to-violet-500" },
+    { icon: <Heart className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-pink-500 to-rose-500" },
+    { icon: <Building2 className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-orange-500 to-red-500" },
+    { icon: <Building className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-teal-500 to-cyan-500" },
+    { icon: <Briefcase className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-indigo-500 to-blue-500" },
+    { icon: <GraduationCap className="w-6 h-6 sm:w-8 sm:h-8" />, color: "from-blue-500 to-purple-500" },
   ];
+  const locations = cmsLocations.map((loc, i) => ({
+    name: loc.displayName || loc.name,
+    href: `/locations/${loc.slug}`,
+    icon: palette[i % palette.length].icon,
+    color: palette[i % palette.length].color,
+  }));
 
   return (
     <div className="py-12 sm:py-16 lg:py-20">
@@ -120,7 +49,7 @@ const PageSections: React.FC = () => {
         <div className="text-center mb-8 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4 sm:mb-6 leading-tight">
             Our Service
-            <span className="block text-[#525fe1]">Locations</span>
+            <span className="block text-[#525fe1]">Locations </span>
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
             We provide our healthcare services across major cities in India.
@@ -197,12 +126,9 @@ const PageSections: React.FC = () => {
               discuss your needs.
             </p>
             <div className="space-y-3 sm:space-y-4">
-              <Link
-                href="/contact"
-                className="w-full bg-white text-slate-900 px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl font-bold hover:bg-slate-100 transition-all transform hover:scale-105 block text-center text-sm sm:text-base"
-              >
+              <BookConsultationButton className="w-full bg-white text-slate-900 px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl font-bold hover:bg-slate-100 transition-all transform hover:scale-105 block text-center text-sm sm:text-base">
                 Book Free Consultation
-              </Link>
+              </BookConsultationButton>
               <Link
                 href="/services"
                 className="w-full border-2 border-white text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl font-bold hover:bg-white hover:text-slate-900 transition-all block text-center text-sm sm:text-base"

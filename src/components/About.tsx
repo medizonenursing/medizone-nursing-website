@@ -13,12 +13,13 @@ import {
   Zap,
   Globe,
   Trophy,
+  Laugh,
 } from "lucide-react";
 
-const About: React.FC = () => {
-  const stats = [
+
+export const stats = [
     {
-      icon: <Users className="w-10 h-10" />,
+      icon: <Laugh className="w-10 h-10" />,
       number: "15,000+",
       label: "Happy Patients",
       color: "from-emerald-500 to-teal-500",
@@ -26,7 +27,11 @@ const About: React.FC = () => {
       growth: "+25% this year",
     },
     {
-      icon: <Award className="w-10 h-10" />,
+      icon: <img
+  src="/icons/caregiver.png"
+  alt="Caregiver"
+  className="w-11 h-11 invert brightness-0"
+/>,
       number: "20,000+",
       label: "Expert Nurses & Caregivers",
       color: "from-blue-500 to-cyan-500",
@@ -50,8 +55,9 @@ const About: React.FC = () => {
       growth: "Always on",
     },
   ];
-
-  const achievements = [
+  
+  const About: React.FC = () => {
+    const achievements = [
     {
       icon: <Star className="w-6 h-6" />,
       title: "ISO 9001:2015 Certified",
@@ -123,24 +129,16 @@ const About: React.FC = () => {
                   With over{" "}
                   <span className="font-bold text-[#ee7f1a]">
                     7+ years of excellence
-                  </span>{" "}
-                  Medizone Nursing Services, a prominent nursing agency in
-                  India, has been serving since its inception in 2018, with an
-                  extensive presence  across Lucknow, Gorakhpur, Kanpur, Prayagraj, Noida, Delhi, Mumbai, Bangaluru, Kolkata, Rajasthan, Gujarat, etc... We take pride in offering top-quality personnel
-                  who provide a wide range of the best home care services and
-                  medical equipment suppliers to our valued clients.
+                  </span>
+                  , Medizone Nursing Services, a prominent nursing agency in India, has been serving since its inception in 2018, with an extensive presence across Lucknow, Gorakhpur, Kanpur, Prayagraj, Noida, Delhi, Mumbai, Bangaluru, Kolkata, Rajasthan, Gujarat, etc... We take pride in offering top-quality personnel who provide a wide range of the best home care services and medical equipment suppliers to our valued clients.
                 </p>
+
                 <p>
                   Our team of{" "}
                   <span className="font-bold text-[#ee7f1a]">
                     25,000+ certified healthcare professionals
-                  </span>{" "}
-                  Our dedication to customer satisfaction remains steadfast, and
-                  we are constantly working to elevate the quality of our
-                  services to align with the ever-evolving needs of our clients.
-                  Through our exceptional level of care, we have established a
-                  distinct presence in the market, garnering the trust and
-                  gratitude of those we have the privilege to serve.
+                  </span>
+                  . Our dedication to customer satisfaction remains steadfast, and we are constantly working to elevate the quality of our services to align with the ever-evolving needs of our clients. Through our exceptional level of care, we have established a distinct presence in the market, garnering the trust and gratitude of those we have the privilege to serve.
                 </p>
               </div>
             </div>
@@ -176,17 +174,17 @@ const About: React.FC = () => {
               <div className="space-y-6">
                 <div className="relative overflow-hidden shadow-2xl rounded-3xl group">
                   <img
-                   src="/Images/First.jpg"
+                    src="/Images/First.jpg"
                     alt="Healthcare professional"
-                    className="object-cover w-full h-64 transition-transform duration-700 group-hover:scale-110"
+                    className="object-contain w-full h-64 transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/40 to-transparent"></div>
                 </div>
                 <div className="relative overflow-hidden shadow-2xl rounded-3xl group">
                   <img
                     src="/Images/Second.jpg"
-                     alt="Healthcare professional"
-                    className="object-cover w-full h-48 transition-transform duration-700 group-hover:scale-110"
+                    alt="Healthcare professional"
+                    className="object-contain w-full h-64 transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-teal-900/40 to-transparent"></div>
                 </div>
@@ -194,17 +192,17 @@ const About: React.FC = () => {
               <div className="pt-12 space-y-6">
                 <div className="relative overflow-hidden shadow-2xl rounded-3xl group">
                   <img
-                   src="/Images/Third.jpg"
+                    src="/Images/Third.jpg"
                     alt="Patient care"
-                    className="object-cover w-full h-48 transition-transform duration-700 group-hover:scale-110"
+                    className="object-contain w-full h-64 transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-cyan-900/40 to-transparent"></div>
                 </div>
                 <div className="relative overflow-hidden shadow-2xl rounded-3xl group">
                   <img
                     src="/Images/Fourth.jpg"
-                    alt="Healthcare team"
-                    className="object-cover w-full h-64 transition-transform duration-700 group-hover:scale-110"
+                    alt="Healthcare professional"
+                    className="object-contain w-full h-64 transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
                 </div>

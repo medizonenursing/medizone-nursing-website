@@ -11,28 +11,85 @@ import {
   MapPin,
   Clock,
   MessageCircle,
-  Send,
-  Star,
   CheckCircle,
-  Calendar,
   ArrowRight,
   Users,
-  Award,
   Shield,
   Heart,
   UserCheck,
   Baby,
   Activity,
   Scissors,
-  Package,
+  Brain,
   Truck,
   Settings,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
 } from "lucide-react";
 import ContactForm from "@/components/Contactus";
+import { usePublicLocations } from "@/hooks/usePublicLocations";
+
+const contactFaqs = [
+  {
+    question: "How quickly can you provide nursing care?",
+    answer:
+      "We can provide nursing care within 2-4 hours of your call, with emergency services available 24/7.",
+  },
+  {
+    question: "What areas do you serve?",
+    answer:
+      "We serve across India including Lucknow, Gorakhpur, Kanpur, Allahabad (Prayagraj), and Noida.",
+  },
+  {
+    question: "Do you provide male and female nurses?",
+    answer:
+      "Yes, we provide both male and female nurses based on your preference and requirements.",
+  },
+  {
+    question: "How much does nursing care cost?",
+    answer:
+      "Our nursing care starts from ₹600/day depending on the type of care and duration required.",
+  },
+  {
+    question: "Can I rent medical equipment?",
+    answer:
+      "Yes, we offer medical equipment rental including hospital beds, wheelchairs, and monitoring devices.",
+  },
+  {
+    question: "Are your nurses certified?",
+    answer:
+      "All our nurses are certified, licensed, and undergo regular training to maintain high standards.",
+  },
+];
+
+const contactFaqThemes = [
+  {
+    bg: "bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200 shadow-emerald-100/60",
+    text: "text-emerald-900",
+    icon: "bg-emerald-100 text-emerald-700",
+    border: "border-emerald-200/60",
+  },
+  {
+    bg: "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200 shadow-blue-100/60",
+    text: "text-blue-900",
+    icon: "bg-blue-100 text-blue-700",
+    border: "border-blue-200/60",
+  },
+  {
+    bg: "bg-gradient-to-br from-purple-50 to-violet-50 border-purple-200 shadow-purple-100/60",
+    text: "text-purple-900",
+    icon: "bg-purple-100 text-purple-700",
+    border: "border-purple-200/60",
+  },
+  {
+    bg: "bg-gradient-to-br from-orange-50 to-amber-50 border-orange-200 shadow-orange-100/60",
+    text: "text-orange-900",
+    icon: "bg-orange-100 text-orange-700",
+    border: "border-orange-200/60",
+  },
+];
 
 const ContactPage = () => {
+  const cmsLocations = usePublicLocations();
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -45,6 +102,24 @@ const ContactPage = () => {
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  // Scroll to contact form when landing with #contact-form
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash !== "#contact-form") return;
+
+    const scrollToForm = () => {
+      const el = document.getElementById("contact-form");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    // Wait for layout/paint so sticky header doesn't cover the form
+    const timer = window.setTimeout(scrollToForm, 100);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -71,8 +146,7 @@ const ContactPage = () => {
       icon: <Phone className="w-8 h-8" />,
       title: "Call Us",
       description: "Speak directly with our healthcare experts",
-      primary: "+918739077780",
-      secondary: "+919580594899",
+      primary: "+918739077780, +919580594899",
       color: "from-emerald-500 to-teal-500",
       action: "Call Now",
     },
@@ -81,7 +155,6 @@ const ContactPage = () => {
       title: "Email Us",
       description: "Send us your queries and requirements",
       primary: "info@medizonenursingservices.com",
-      secondary: "care@medizonenursing.com",
       color: "from-blue-500 to-cyan-500",
       action: "Send Email",
     },
@@ -90,7 +163,6 @@ const ContactPage = () => {
       title: "Visit Us",
       description: "Visit our office for in-person consultation",
       primary: "C-04, Gayatri Nagar, Indira Nagar, Lucknow-226016",
-      secondary: "Gorakhpur-273001",
       color: "from-purple-500 to-violet-500",
       action: "Get Directions",
     },
@@ -99,7 +171,6 @@ const ContactPage = () => {
       title: "24/7 Support",
       description: "Emergency support available round the clock",
       primary: "Emergency: +918739077780",
-      secondary: "Available 24/7",
       color: "from-orange-500 to-red-500",
       action: "Emergency Call",
     },
@@ -125,6 +196,21 @@ const ContactPage = () => {
       name: "Elder/Old & Senior Citizens Caretaker Services",
       icon: <Heart className="w-6 h-6" />,
       description: "Specialized care for elderly patients",
+    },
+    {
+      name: "Dementia Care at Home",
+      icon: <Brain className="w-6 h-6" />,
+      description: "Trained caregivers for dementia support at home",
+    },
+    {
+      name: "Alzheimer's Care at Home",
+      icon: <Brain className="w-6 h-6" />,
+      description: "Memory care, safety, and daily living assistance",
+    },
+    {
+      name: "Parkinson's Disease Care at Home",
+      icon: <Activity className="w-6 h-6" />,
+      description: "Mobility, medicines, and fall-prevention support",
     },
     {
       name: "Physiotherapy Services",
@@ -193,49 +279,24 @@ const ContactPage = () => {
     },
   ];
 
-  const officeLocations = [
-    {
-      city: "Lucknow",
-      address: "C-04, Gayatri Nagar, Indira Nagar, Lucknow-226016",
-      phone: "+918739077780",
-      email: "info@medizonenursingservices.com",
-      hours: "24/7 Available",
-      isMain: true,
-      map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.1234567890123!2d80.9497!3d26.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd1e3f1b1b1b%3A0x1b1b1b1b1b1b1b1b!2sMedizone+Nursing+Services!5e0!3m2!1sen!2sin!4v1234567890123",
-    },
-    {
-      city: "Gorakhpur",
-      address: "Gorakhpur-273001, Uttar Pradesh",
-      phone: "+919580594899",
-      email: "gorakhpur@medizonenursing.com",
-      hours: "24/7 Available",
-      isMain: false,
-      map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.1234567890123!2d83.3697!3d26.7606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd1e3f1b1b1b%3A0x1b1b1b1b1b1b1b1b!2sMedizone+Nursing+Services+Gorakhpur!5e0!3m2!1sen!2sin!4v1234567890123",
-    },
-    {
-      city: "Kanpur",
-      address: "Kanpur Branch, Uttar Pradesh",
-      phone: "+918739077780",
-      email: "kanpur@medizonenursing.com",
-      hours: "24/7 Available",
-      isMain: false,
-      map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.1234567890123!2d80.3319!3d26.4499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd1e3f1b1b1b%3A0x1b1b1b1b1b1b1b1b!2sMedizone+Nursing+Services+Kanpur!5e0!3m2!1sen!2sin!4v1234567890123",
-    },
-    {
-      city: "Allahabad",
-      address: "Allahabad Branch, Uttar Pradesh",
-      phone: "+918739077780",
-      email: "allahabad@medizonenursing.com",
-      hours: "24/7 Available",
-      isMain: false,
-      map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.1234567890123!2d81.8463!3d25.4358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd1e3f1b1b1b%3A0x1b1b1b1b1b1b1b1b!2sMedizone+Nursing+Services+Allahabad!5e0!3m2!1sen!2sin!4v1234567890123",
-    },
-  ];
+  const officeLocations = cmsLocations.map((loc) => {
+    const branch = loc.primaryBranch || loc.branches?.[0];
+    return {
+      city: loc.displayName || loc.name,
+      address: branch?.address || loc.address,
+      phone: branch?.phone || loc.phone,
+      email: branch?.email || loc.email,
+      hours: branch?.hours || "24/7 Available",
+      isMain: !!loc.isMain,
+      map: branch?.mapEmbedUrl || "",
+      href: `/locations/${loc.slug}`,
+    };
+  });
 
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -321,7 +382,7 @@ const ContactPage = () => {
         />
 
         {/* Contact Methods */}
-        <section className="py-24 bg-white">
+        <section className="py-10 bg-white">
           <div className="container px-4 mx-auto">
             <div className="mb-16 text-center">
               <h2 className="mb-4 text-4xl font-black text-slate-900">
@@ -353,9 +414,6 @@ const ContactPage = () => {
                   <div className="mb-6 space-y-2">
                     <div className="text-lg font-bold text-slate-900">
                       {method.primary}
-                    </div>
-                    <div className="text-sm font-medium text-slate-500">
-                      {method.secondary}
                     </div>
                   </div>
 
@@ -406,7 +464,10 @@ const ContactPage = () => {
         </section>
 
         {/* Contact Form & Map */}
-        <section className="py-24 bg-gradient-to-br from-slate-50 to-emerald-50/30">
+        <section
+          id="contact-form"
+          className="scroll-mt-28 py-10 bg-gradient-to-br from-slate-50 to-emerald-50/30"
+        >
           <div className="container px-4 mx-auto">
             <div className="grid gap-16 lg:grid-cols-2">
               {/* Contact Form */}
@@ -468,7 +529,7 @@ const ContactPage = () => {
         </section>
 
         {/* Office Locations */}
-        <section className="py-24 bg-white">
+        <section className="py-10 bg-white">
           <div className="container px-4 mx-auto">
             <div className="mb-16 text-center">
               <h2 className="mb-4 text-4xl font-black text-slate-900">
@@ -527,19 +588,21 @@ const ContactPage = () => {
                     </div>
                   </div>
 
-                  {/* Map */}
-                  <div className="mb-6">
-                    <iframe
-                      src={office.map}
-                      width="100%"
-                      height="200"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="rounded-2xl"
-                    ></iframe>
-                  </div>
+                  {office.map ? (
+                    <div className="mb-6">
+                      <iframe
+                        src={office.map}
+                        width="100%"
+                        height="200"
+                        style={{ border: 0 }}
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="rounded-2xl"
+                        title={`${office.city} map`}
+                      ></iframe>
+                    </div>
+                  ) : null}
 
                   <a
                     href={`tel:${office.phone}`}
@@ -553,173 +616,98 @@ const ContactPage = () => {
             </div>
           </div>
         </section>
+        <section
+          className="relative py-24 overflow-hidden bg-gradient-to-br from-white via-slate-50 to-emerald-50/40"
+          aria-labelledby="contact-faq-heading"
+        >
+          <div className="absolute top-0 left-0 w-72 h-72 bg-[#525fe1]/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#ee7f1a]/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
 
-        {/* Service Features */}
-        {/* <section className="py-24 bg-white">
-          <div className="container px-4 mx-auto">
+          <div className="container relative z-10 px-4 mx-auto max-w-4xl">
             <div className="mb-16 text-center">
-              <h2 className="mb-4 text-4xl font-black text-slate-900">
-                Why Choose Our Services
-              </h2>
-              <p className="text-xl font-medium text-slate-600">
-                Professional services with quality assurance
-              </p>
-            </div>
- <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {serviceFeatures.map((feature, index) => (
-                <div
-                  key={index}
-                  className="p-8 text-center transition-all duration-300 transform bg-white border shadow-xl group rounded-3xl hover:shadow-3xl hover:-translate-y-4 border-slate-200/50"
-                >
-                  <div className="bg-[#ee7f1a] w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl">
-                    <div className="text-white">{feature.icon}</div>
-                  </div>
-
-                  <h3 className="mb-4 text-xl font-black text-slate-900">
-                    {feature.title}
-                  </h3>
-
-                  <p className="font-medium leading-relaxed text-slate-600">
-                    {feature.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-           
-          </div>
-        </section> */}
-
-        {/* FAQ Section */}
-        <section className="py-24 bg-gradient-to-br from-slate-50 to-emerald-50/30">
-          <div className="container px-4 mx-auto">
-            <div className="mb-16 text-center">
-              <h2 className="mb-4 text-4xl font-black text-slate-900">
+              <div className="inline-flex items-center gap-2 px-6 py-3 mb-6 text-sm font-bold text-[#525fe1] border rounded-full bg-gradient-to-r from-[#525fe1]/10 to-[#ee7f1a]/10 border-[#525fe1]/20 shadow-sm">
+                <MessageCircle className="w-4 h-4" />
+                <span>Need Help?</span>
+              </div>
+              <h2
+                id="contact-faq-heading"
+                className="mb-4 text-3xl font-black leading-tight text-slate-900 md:text-4xl lg:text-5xl"
+              >
                 Frequently Asked Questions
               </h2>
-              <p className="text-xl font-medium text-slate-600">
+              <p className="text-lg font-medium leading-relaxed text-slate-600 md:text-xl">
                 Quick answers to common questions
               </p>
             </div>
 
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div className="space-y-6">
-                <div className="p-6 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <h3 className="mb-3 text-lg font-black text-slate-900">
-                    How quickly can you provide nursing care?
-                  </h3>
-                  <p className="font-medium text-slate-600">
-                    We can provide nursing care within 2-4 hours of your call,
-                    with emergency services available 24/7.
-                  </p>
-                </div>
+            <div className="space-y-4">
+              {contactFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                const theme = contactFaqThemes[index % contactFaqThemes.length];
 
-                <div className="p-6 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <h3 className="mb-3 text-lg font-black text-slate-900">
-                    What areas do you serve?
-                  </h3>
-                  <p className="font-medium text-slate-600">
-                    We serve across India including Lucknow, Gorakhpur, Kanpur,
-                    Allahabad (Prayagraj), and Noida.
-                  </p>
-                </div>
+                return (
+                  <div
+                    key={faq.question}
+                    className={`relative overflow-hidden border transition-all duration-300 rounded-2xl ${
+                      isOpen
+                        ? `${theme.bg} shadow-lg scale-[1.01]`
+                        : "bg-white border-slate-200 shadow-sm hover:border-slate-300 hover:shadow-md"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className={`relative z-10 flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors sm:px-8 sm:py-6 ${
+                        isOpen
+                          ? theme.text
+                          : "text-slate-900 hover:text-[#525fe1]"
+                      }`}
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      aria-controls={`contact-faq-answer-${index}`}
+                      id={`contact-faq-question-${index}`}
+                    >
+                      <span className="pr-2 text-lg font-black leading-tight sm:text-xl">
+                        {faq.question}
+                      </span>
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                          isOpen
+                            ? `${theme.icon} rotate-180`
+                            : "bg-slate-100 text-[#525fe1]"
+                        }`}
+                      >
+                        <ChevronDown className="w-5 h-5" />
+                      </span>
+                    </button>
 
-                <div className="p-6 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <h3 className="mb-3 text-lg font-black text-slate-900">
-                    Do you provide male and female nurses?
-                  </h3>
-                  <p className="font-medium text-slate-600">
-                    Yes, we provide both male and female nurses based on your
-                    preference and requirements.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div className="p-6 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <h3 className="mb-3 text-lg font-black text-slate-900">
-                    How much does nursing care cost?
-                  </h3>
-                  <p className="font-medium text-slate-600">
-                    Our nursing care starts from ₹600/day depending on the type
-                    of care and duration required.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <h3 className="mb-3 text-lg font-black text-slate-900">
-                    Can I rent medical equipment?
-                  </h3>
-                  <p className="font-medium text-slate-600">
-                    Yes, we offer medical equipment rental including hospital
-                    beds, wheelchairs, and monitoring devices.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-white border shadow-xl rounded-3xl border-slate-200/50">
-                  <h3 className="mb-3 text-lg font-black text-slate-900">
-                    Are your nurses certified?
-                  </h3>
-                  <p className="font-medium text-slate-600">
-                    All our nurses are certified, licensed, and undergo regular
-                    training to maintain high standards.
-                  </p>
-                </div>
-              </div>
+                    <div
+                      id={`contact-faq-answer-${index}`}
+                      role="region"
+                      aria-labelledby={`contact-faq-question-${index}`}
+                      className={`relative z-10 grid transition-all duration-300 ease-in-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p
+                          className={`mx-5 pb-5 pt-5 text-base font-medium leading-relaxed sm:mx-8 sm:pb-8 sm:text-lg ${
+                            isOpen
+                              ? `border-t ${theme.border} text-slate-700`
+                              : "text-slate-600"
+                          }`}
+                        >
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
-
-        {/* CTA Section */}
-        {/* <section className="relative py-12 overflow-hidden sm:py-16 lg:py-20 bg-gradient-to-br from-slate-50 via-white to-blue-50">
-          <div className="container relative z-10 px-4 mx-auto">
-            <div className="mb-8 text-center sm:mb-12">
-              <h2 className="mb-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl text-slate-900 sm:mb-6">
-                Ready to Get Started?
-              </h2>
-              <p className="max-w-2xl mx-auto text-base font-medium leading-relaxed sm:text-lg lg:text-xl text-slate-600">
-                Contact us today for a free consultation and personalized
-                healthcare plan.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-              <a
-                href="tel:+918739077780"
-                className="group bg-[#ee7f1a] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#d66a0f] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto"
-              >
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
-                <span>Call Now</span>
-              </a>
-
-              <button
-                onClick={() => {
-                  // Scroll to the contact form section
-                  const formSection = document.getElementById("contact-form");
-                  if (formSection) {
-                    formSection.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-                className="group bg-[#525fe1] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto"
-              >
-                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
-                <span>Fill Contact Form</span>
-                <ArrowRight className="w-4 h-4 transition-transform sm:w-5 sm:h-5 lg:w-6 lg:h-6 group-hover:translate-x-1" />
-              </button>
-            </div>
-
-            <div className="mt-6 text-center sm:mt-8">
-              <p className="text-xs sm:text-sm text-slate-500">
-                <strong>Emergency?</strong> Call us directly at{" "}
-                <span className="text-[#ee7f1a] font-bold">+91 8739077780</span>
-              </p>
-              <p className="mt-2 text-xs sm:text-sm text-slate-500">
-                Available in Lucknow, Gorakhpur, Kanpur, Allahabad, Noida and
-                all over Uttar Pradesh
-              </p>
-            </div>
-          </div>
-        </section> */}
-
         <Footer />
       </main>
     </>

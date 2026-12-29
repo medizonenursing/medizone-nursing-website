@@ -15,7 +15,7 @@ const Slider: React.FC = () => {
   const slides = [
     {
       image:
-        "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "/Images/main1.png",
       title: "Empowering Health and Well-Being",
       subtitle: "Best Home Care Services In Uttar Pradesh",
       description:
@@ -25,7 +25,7 @@ const Slider: React.FC = () => {
     },
     {
       image:
-        "https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "/Images/main2.png",
       title: "Caring For The Health And Well Being Of Family",
       subtitle: "We Value Our Customers and Your Needs Are Our Priority",
       description:
@@ -35,7 +35,7 @@ const Slider: React.FC = () => {
     },
     {
       image:
-        "https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "/Images/main3.png",
       title: "Professional Healthcare at Your Doorstep",
       subtitle: "24/7 Nursing Care Services",
       description:
@@ -122,15 +122,14 @@ const Slider: React.FC = () => {
         {slides.map((slide, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentSlide ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"
+              }`}
           >
             {/* Background Image */}
             <div className="absolute inset-0">
               <Image
                 src={slide.image}
-                alt={slide.title}
+                alt={`${slide.title} — home healthcare services Uttar Pradesh, nursing services Medizone`}
                 fill
                 className="object-cover"
                 priority={index === 0}
@@ -145,12 +144,12 @@ const Slider: React.FC = () => {
               <div className="container mx-auto px-4 sm:px-6">
                 <div className="max-w-4xl text-white">
                   <div className="mb-4 sm:mb-6 md:mb-8">
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-black mb-2 sm:mb-3 md:mb-4 leading-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-black mb-2 sm:mb-3 md:mb-4 leading-tight">
                       {slide.title}
-                    </h1>
-                    <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold mb-3 sm:mb-4 md:mb-6 text-[#ee7f1a]">
-                      {slide.subtitle}
                     </h2>
+                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold mb-3 sm:mb-4 md:mb-6 text-[#ee7f1a]">
+                      {slide.subtitle}
+                    </p>
                     <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl mb-4 sm:mb-6 md:mb-8 max-w-2xl leading-relaxed">
                       {slide.description}
                     </p>
@@ -200,11 +199,10 @@ const Slider: React.FC = () => {
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-full transition-all ${
-              index === currentSlide
-                ? "bg-[#ee7f1a] scale-125"
-                : "bg-white/50 hover:bg-white/80"
-            }`}
+            className={`w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-full transition-all ${index === currentSlide
+              ? "bg-[#ee7f1a] scale-125"
+              : "bg-white/50 hover:bg-white/80"
+              }`}
           />
         ))}
       </div>

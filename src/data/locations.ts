@@ -1,3 +1,8 @@
+import { homeServices } from "./homeServices";
+
+/** Full service list shared by every location (same catalog as home page) */
+export const allLocationServices = homeServices.map((service) => service.title);
+
 export interface LocationData {
   id: string;
   name: string;
@@ -49,23 +54,12 @@ export const locationsData: LocationData[] = [
     displayName: "Lucknow",
     state: "Uttar Pradesh",
     isMain: true,
-    phone: "+918739077780",
+    phone: "+918739077780, +919580594899",
     email: "info@medizonenursingservices.com",
     address: "C-04, Gayatri Nagar, Indira Nagar, Lucknow-226016",
     description:
       "Professional nursing care services in Lucknow. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Lucknow.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.8,
     reviews: 150,
     image:
@@ -107,18 +101,59 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173210/pexels-photo-4173210.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
-        question: "Does Medizone provide 24/7 nursing care in Lucknow?",
+        question: "Does Medizone Nursing provide 24/7 nursing care in Lucknow?",
         answer:
-          "Yes, Medizone offers 24/7 nursing care services in Lucknow to cater to patients who require continuous medical attention.",
+          "Yes, Medizone Nursing offers 24/7 nursing care services in Lucknow to cater to patients who require continuous medical attention.",
       },
       {
         question:
-          "Can Medizone nurses administer medications and injections at home in Lucknow?",
+          "Can Medizone Nursing nurses administer medications and injections at home in Lucknow?",
         answer:
-          "Yes, Medizone's qualified nurses can administer medications, injections, and IV treatments as prescribed by your doctor in Lucknow.",
+          "Yes, Medizone Nursing's qualified nurses can administer medications, injections, and IV treatments as prescribed by your doctor in Lucknow.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -128,23 +163,12 @@ export const locationsData: LocationData[] = [
     displayName: "Gorakhpur",
     state: "Uttar Pradesh",
     isMain: false,
-    phone: "+919580594899",
-    email: "gorakhpur@medizonenursing.com",
-    address: "Gorakhpur-273001, Uttar Pradesh",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
+    address: "Janpriya Vihar Colony, North Humayunpur, Gorakhpur - 273015",
     description:
       "Professional nursing care services in Gorakhpur. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Gorakhpur.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.7,
     reviews: 120,
     image:
@@ -157,12 +181,12 @@ export const locationsData: LocationData[] = [
       description:
         "Professional nursing care services in Gorakhpur. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Gorakhpur.",
       url: "https://medizonenursingservices.com/locations/gorakhpur",
-      telephone: "+919580594899",
-      email: "gorakhpur@medizonenursing.com",
+      telephone: "+918739077780, +919580594899",
+      email: "info@medizonenursingservices.com",
       address: {
-        streetAddress: "Gorakhpur Branch",
+        streetAddress: "Janpriya Vihar Colony, North Humayunpur",
         addressLocality: "Gorakhpur",
-        postalCode: "273001",
+        postalCode: "273015",
         addressRegion: "Uttar Pradesh",
         addressCountry: "IN",
       },
@@ -177,12 +201,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Gorakhpur?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Gorakhpur to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -193,22 +258,11 @@ export const locationsData: LocationData[] = [
     state: "Uttar Pradesh",
     isMain: false,
     phone: "+918739077780",
-    email: "kanpur@medizonenursing.com",
+    email: "info@medizonenursingservices.com",
     address: "Kanpur Branch, Uttar Pradesh",
     description:
       "Professional nursing care services in Kanpur. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Kanpur.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.6,
     reviews: 95,
     image:
@@ -222,7 +276,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Kanpur. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Kanpur.",
       url: "https://medizonenursingservices.com/locations/kanpur",
       telephone: "+918739077780",
-      email: "kanpur@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Kanpur Branch",
         addressLocality: "Kanpur",
@@ -241,12 +295,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Kanpur?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Kanpur to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -256,23 +351,12 @@ export const locationsData: LocationData[] = [
     displayName: "Prayagraj (Allahabad)",
     state: "Uttar Pradesh",
     isMain: false,
-    phone: "+918739077780",
-    email: "allahabad@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Allahabad Branch, Uttar Pradesh",
     description:
       "Professional nursing care services in Allahabad. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Allahabad.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.5,
     reviews: 85,
     image:
@@ -286,7 +370,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Allahabad. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Allahabad.",
       url: "https://medizonenursingservices.com/locations/allahabad",
       telephone: "+918739077780",
-      email: "allahabad@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Allahabad Branch",
         addressLocality: "Allahabad",
@@ -305,12 +389,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Allahabad?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Allahabad to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -320,23 +445,12 @@ export const locationsData: LocationData[] = [
     displayName: "Noida",
     state: "Uttar Pradesh",
     isMain: false,
-    phone: "+918739077780",
-    email: "noida@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Noida Branch, Uttar Pradesh",
     description:
       "Professional nursing care services in Noida. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Noida.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.7,
     reviews: 110,
     image:
@@ -350,7 +464,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Noida. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Noida.",
       url: "https://medizonenursingservices.com/locations/noida",
       telephone: "+918739077780",
-      email: "noida@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Noida Branch",
         addressLocality: "Noida",
@@ -369,12 +483,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
-        question: "Does Medizone provide 24/7 nursing care in Noida?",
+        question: "Does Medizone Nursing provide 24/7 nursing care in Noida?",
         answer:
-          "Yes, Medizone offers 24/7 nursing care services in Noida to cater to patients who require continuous medical attention.",
+          "Yes, Medizone Nursing offers 24/7 nursing care services in Noida to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -384,23 +539,12 @@ export const locationsData: LocationData[] = [
     displayName: "Delhi-NCR",
     state: "Delhi",
     isMain: false,
-    phone: "+918739077780",
-    email: "delhi@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Delhi Branch, New Delhi",
     description:
       "Professional nursing care services in Delhi. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Delhi.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.8,
     reviews: 200,
     image:
@@ -414,7 +558,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Delhi. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Delhi.",
       url: "https://medizonenursingservices.com/locations/delhi",
       telephone: "+918739077780",
-      email: "delhi@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Delhi Branch",
         addressLocality: "New Delhi",
@@ -433,12 +577,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173217/pexels-photo-4173217.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Delhi?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Delhi to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -448,23 +633,12 @@ export const locationsData: LocationData[] = [
     displayName: "Varanasi (Banaras)",
     state: "Uttar Pradesh",
     isMain: false,
-    phone: "+918739077780",
-    email: "varanasi@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Varanasi Branch, Uttar Pradesh",
     description:
       "Professional nursing care services in Varanasi. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Varanasi.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.6,
     reviews: 90,
     image:
@@ -478,7 +652,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Varanasi. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Varanasi.",
       url: "https://medizonenursingservices.com/locations/varanasi",
       telephone: "+918739077780",
-      email: "varanasi@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Varanasi Branch",
         addressLocality: "Varanasi",
@@ -497,12 +671,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Varanasi?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Varanasi to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -512,23 +727,12 @@ export const locationsData: LocationData[] = [
     displayName: "Ghaziabad",
     state: "Uttar Pradesh",
     isMain: false,
-    phone: "+918739077780",
-    email: "ghaziabad@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Ghaziabad Branch, Uttar Pradesh",
     description:
       "Professional nursing care services in Ghaziabad. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Ghaziabad.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.5,
     reviews: 75,
     image:
@@ -542,7 +746,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Ghaziabad. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Ghaziabad.",
       url: "https://medizonenursingservices.com/locations/ghaziabad",
       telephone: "+918739077780",
-      email: "ghaziabad@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Ghaziabad Branch",
         addressLocality: "Ghaziabad",
@@ -561,12 +765,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173210/pexels-photo-4173210.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Ghaziabad?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Ghaziabad to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -576,23 +821,12 @@ export const locationsData: LocationData[] = [
     displayName: "Gurugram (Gurgaon)",
     state: "Haryana",
     isMain: false,
-    phone: "+918739077780",
-    email: "gurugram@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Gurugram Branch, Haryana",
     description:
       "Professional nursing care services in Gurugram. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Gurugram.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.7,
     reviews: 130,
     image:
@@ -606,7 +840,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Gurugram. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Gurugram.",
       url: "https://medizonenursingservices.com/locations/gurugram",
       telephone: "+918739077780",
-      email: "gurugram@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Gurugram Branch",
         addressLocality: "Gurugram",
@@ -625,12 +859,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Gurugram?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Gurugram to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -640,23 +915,12 @@ export const locationsData: LocationData[] = [
     displayName: "Mumbai",
     state: "Maharashtra",
     isMain: false,
-    phone: "+918739077780",
-    email: "mumbai@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Mumbai Branch, Maharashtra",
     description:
       "Professional nursing care services in Mumbai. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Mumbai.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.8,
     reviews: 180,
     image:
@@ -670,7 +934,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Mumbai. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Mumbai.",
       url: "https://medizonenursingservices.com/locations/mumbai",
       telephone: "+918739077780",
-      email: "mumbai@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Mumbai Branch",
         addressLocality: "Mumbai",
@@ -689,12 +953,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173217/pexels-photo-4173217.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Mumbai?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Mumbai to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -704,23 +1009,12 @@ export const locationsData: LocationData[] = [
     displayName: "Bengaluru",
     state: "Karnataka",
     isMain: false,
-    phone: "+918739077780",
-    email: "bengaluru@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Bengaluru Branch, Karnataka",
     description:
       "Professional nursing care services in Bengaluru. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Bengaluru.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.7,
     reviews: 160,
     image:
@@ -734,7 +1028,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Bengaluru. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Bengaluru.",
       url: "https://medizonenursingservices.com/locations/bengaluru",
       telephone: "+918739077780",
-      email: "bengaluru@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Bengaluru Branch",
         addressLocality: "Bengaluru",
@@ -753,12 +1047,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173210/pexels-photo-4173210.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Bengaluru?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Bengaluru to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -768,23 +1103,12 @@ export const locationsData: LocationData[] = [
     displayName: "Chennai",
     state: "Tamil Nadu",
     isMain: false,
-    phone: "+918739077780",
-    email: "chennai@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Chennai Branch, Tamil Nadu",
     description:
       "Professional nursing care services in Chennai. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Chennai.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.6,
     reviews: 140,
     image:
@@ -798,7 +1122,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Chennai. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Chennai.",
       url: "https://medizonenursingservices.com/locations/chennai",
       telephone: "+918739077780",
-      email: "chennai@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Chennai Branch",
         addressLocality: "Chennai",
@@ -817,12 +1141,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173217/pexels-photo-4173217.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Chennai?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Chennai to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -832,23 +1197,12 @@ export const locationsData: LocationData[] = [
     displayName: "Hyderabad",
     state: "Telangana",
     isMain: false,
-    phone: "+918739077780",
-    email: "hyderabad@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Hyderabad Branch, Telangana",
     description:
       "Professional nursing care services in Hyderabad. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Hyderabad.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.7,
     reviews: 150,
     image:
@@ -862,7 +1216,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Hyderabad. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Hyderabad.",
       url: "https://medizonenursingservices.com/locations/hyderabad",
       telephone: "+918739077780",
-      email: "hyderabad@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Hyderabad Branch",
         addressLocality: "Hyderabad",
@@ -881,12 +1235,53 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173210/pexels-photo-4173210.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
         question: "Does Medizone provide 24/7 nursing care in Hyderabad?",
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Hyderabad to cater to patients who require continuous medical attention.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
       },
     ],
   },
@@ -896,23 +1291,12 @@ export const locationsData: LocationData[] = [
     displayName: "Pune",
     state: "Maharashtra",
     isMain: false,
-    phone: "+918739077780",
-    email: "pune@medizonenursing.com",
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
     address: "Pune Branch, Maharashtra",
     description:
       "Professional nursing care services in Pune. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Pune.",
-    services: [
-      "Patient Care At Home",
-      "Male/Female Nurses",
-      "Male/Female Nursing Attendants",
-      "Elder/Old & Senior Citizen Takecare",
-      "Physiotherapy Service",
-      "Ayahs for Baby/Elder Care",
-      "Baby Care/New Born Baby Care",
-      "Tracheostomy Care",
-      "Injection On Call",
-      "Medical Equipments on Rent/Sale",
-    ],
+    services: allLocationServices,
     rating: 4.6,
     reviews: 120,
     image:
@@ -926,7 +1310,7 @@ export const locationsData: LocationData[] = [
         "Professional nursing care services in Pune. We provide male/female nurses, patient care, elder care, physiotherapy and medical equipment rental in Pune.",
       url: "https://medizonenursingservices.com/locations/pune",
       telephone: "+918739077780",
-      email: "pune@medizonenursing.com",
+      email: "info@medizonenursingservices.com",
       address: {
         streetAddress: "Pune Branch",
         addressLocality: "Pune",
@@ -945,6 +1329,27 @@ export const locationsData: LocationData[] = [
         photo:
           "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600",
       },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
     ],
     faqs: [
       {
@@ -952,8 +1357,401 @@ export const locationsData: LocationData[] = [
         answer:
           "Yes, Medizone offers 24/7 nursing care services in Pune to cater to patients who require continuous medical attention.",
       },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
+      },
     ],
   },
+  // New City Added
+  {
+    id: "greater-noida",
+    name: "Greater Noida",
+    displayName: "Greater Noida",
+    state: "Uttar Pradesh",
+    isMain: false,
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
+    address: "Greater Noida Branch, Uttar Pradesh",
+    description:
+      "Professional nursing care services in Greater Noida. Our certified nurses provide 24/7 patient care, elder care, physiotherapy and medical equipment rental in Greater Noida.",
+    services: allLocationServices,
+    rating: 4.7,
+    reviews: 100,
+    image: "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg",
+    icon: "Building2",
+    color: "from-orange-500 to-red-500",
+    desc: "Modern City",
+    structuredData: {
+      name: "Medizone Nursing Services - Greater Noida",
+      description:
+        "Professional nursing care services in Greater Noida including patient care, elder care, physiotherapy and medical equipment rental.",
+      url: "https://medizonenursingservices.com/locations/greater-noida",
+      telephone: "+918739077780",
+      email: "info@medizonenursingservices.com",
+      address: {
+        streetAddress: "Greater Noida Branch",
+        addressLocality: "Greater Noida",
+        postalCode: "201310",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+    },
+    clientReviews: [
+      {
+        name: "Rohit Sharma",
+        rating: 5,
+        review:
+          "Excellent nursing care services in Greater Noida. Very professional and caring staff.",
+        location: "Greater Noida",
+        photo: "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg",
+      },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Medizone provide home nursing services in Greater Noida?",
+        answer:
+          "Yes, we provide 24/7 home nursing care services in Greater Noida.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
+      },
+    ],
+  },
+
+  {
+    id: "faridabad",
+    name: "Faridabad",
+    displayName: "Faridabad",
+    state: "Haryana",
+    isMain: false,
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
+    address: "Faridabad Branch, Haryana",
+    description:
+      "Professional nursing care services in Faridabad with expert patient care, elderly care, physiotherapy, and medical equipment support.",
+    services: allLocationServices,
+    rating: 4.6,
+    reviews: 95,
+    image: "https://images.pexels.com/photos/4173210/pexels-photo-4173210.jpeg",
+    icon: "Factory",
+    color: "from-green-500 to-emerald-500",
+    desc: "Industrial City",
+    structuredData: {
+      name: "Medizone Nursing Services - Faridabad",
+      description:
+        "Trusted home nursing and patient care services in Faridabad.",
+      url: "https://medizonenursingservices.com/locations/faridabad",
+      telephone: "+918739077780",
+      email: "info@medizonenursingservices.com",
+      address: {
+        streetAddress: "Faridabad Branch",
+        addressLocality: "Faridabad",
+        postalCode: "121001",
+        addressRegion: "Haryana",
+        addressCountry: "IN",
+      },
+    },
+    clientReviews: [
+      {
+        name: "Rohit Sharma",
+        rating: 5,
+        review:
+          "Excellent nursing care services in Greater Noida. Very professional and caring staff.",
+        location: "Greater Noida",
+        photo: "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg",
+      },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Medizone provide home nursing services in Greater Noida?",
+        answer:
+          "Yes, we provide 24/7 home nursing care services in Greater Noida.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
+      },
+    ],
+  },
+
+  {
+    id: "dehradun",
+    name: "Dehradun",
+    displayName: "Dehradun",
+    state: "Uttarakhand",
+    isMain: false,
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
+    address: "Dehradun Branch, Uttarakhand",
+    description:
+      "Professional home nursing services in Dehradun with experienced caregivers and 24/7 patient support.",
+    services: allLocationServices,
+    rating: 4.7,
+    reviews: 90,
+    image: "https://images.pexels.com/photos/4173258/pexels-photo-4173258.jpeg",
+    icon: "Mountain",
+    color: "from-green-500 to-teal-500",
+    desc: "City of Hills",
+    structuredData: {
+      name: "Medizone Nursing Services - Greater Noida",
+      description:
+        "Professional nursing care services in Greater Noida including patient care, elder care, physiotherapy and medical equipment rental.",
+      url: "https://medizonenursingservices.com/locations/greater-noida",
+      telephone: "+918739077780",
+      email: "info@medizonenursingservices.com",
+      address: {
+        streetAddress: "Greater Noida Branch",
+        addressLocality: "Greater Noida",
+        postalCode: "201310",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+    },
+    clientReviews: [
+      {
+        name: "Rohit Sharma",
+        rating: 5,
+        review:
+          "Excellent nursing care services in Greater Noida. Very professional and caring staff.",
+        location: "Greater Noida",
+        photo: "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg",
+      },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Medizone provide home nursing services in Greater Noida?",
+        answer:
+          "Yes, we provide 24/7 home nursing care services in Greater Noida.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
+      },
+    ],
+  },
+  {
+    id: "chandigarh",
+    name: "Chandigarh",
+    displayName: "Chandigarh",
+    state: "Punjab/Haryana",
+    isMain: false,
+    phone: "+918739077780, +919580594899",
+    email: "info@medizonenursingservices.com",
+    address: "Chandigarh Branch",
+    description:
+      "Top-quality home nursing services in Chandigarh with trained nurses and complete patient care solutions.",
+    services: allLocationServices,
+    rating: 4.7,
+    reviews: 100,
+    image: "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg",
+    icon: "LayoutGrid",
+    color: "from-blue-500 to-cyan-500",
+    desc: "City Beautiful",
+    structuredData: {
+      name: "Medizone Nursing Services - Greater Noida",
+      description:
+        "Professional nursing care services in Greater Noida including patient care, elder care, physiotherapy and medical equipment rental.",
+      url: "https://medizonenursingservices.com/locations/greater-noida",
+      telephone: "+918739077780",
+      email: "info@medizonenursingservices.com",
+      address: {
+        streetAddress: "Greater Noida Branch",
+        addressLocality: "Greater Noida",
+        postalCode: "201310",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+    },
+    clientReviews: [
+      {
+        name: "Rohit Sharma",
+        rating: 5,
+        review:
+          "Excellent nursing care services in Greater Noida. Very professional and caring staff.",
+        location: "Greater Noida",
+        photo: "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg",
+      },
+      {
+        name: "Vikash Verma",
+        rating: 5,
+        review: "The nursing staff from Medizone provided exceptional care. Their dedication and professionalism gave us immense peace of mind during a difficult time.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Pooja Gupta",
+        rating: 4,
+        review: "Very reliable and punctual. The nurses were well-trained and handled the medical equipment with expertise. Great service overall.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173235/pexels-photo-4173235.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+      {
+        name: "Arvind Joshi",
+        rating: 5,
+        review: "Medizone is a lifesaver. Finding 24/7 care for my father was stressful until we found them. The caregivers are compassionate and skilled.",
+        location: "Verified Patient",
+        photo: "https://images.pexels.com/photos/4173248/pexels-photo-4173248.jpeg?auto=compress&cs=tinysrgb&w=600",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Medizone provide home nursing services in Greater Noida?",
+        answer:
+          "Yes, we provide 24/7 home nursing care services in Greater Noida.",
+      },
+      {
+        question: "How quickly can nursing services be started?",
+        answer:
+          "In most cases, services can be arranged quickly after your care requirements are confirmed and caregiver availability is matched.",
+      },
+      {
+        question: "Are short-term and long-term home care plans available?",
+        answer:
+          "Yes, we provide both short-term recovery support and long-term ongoing care plans based on the patient's condition.",
+      },
+      {
+        question: "Do you provide male and female caregivers based on family preference?",
+        answer:
+          "Yes, we try to accommodate family preference for male or female caregivers, subject to availability and care needs.",
+      },
+      {
+        question: "Can I customize daily care timings for home nursing visits?",
+        answer:
+          "Yes, visit schedules can be customized for hourly, day, night, or 24/7 support depending on the patient care plan.",
+      },
+    ],
+  },
+
+
 ];
 
 // Helper function to get location by ID

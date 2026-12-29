@@ -4,6 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import { stats } from "@/components/About";
 import {
   Award,
   Users,
@@ -24,14 +25,15 @@ import {
   ArrowRight,
 } from "lucide-react";
 import TrustedReviewsSection from "@/components/TrustedReviewsSection";
+import BookConsultationButton from "@/components/BookConsultationButton";
 
- const metadata: Metadata = {
+const metadata: Metadata = {
   title:
     "About Us - Medizone Nursing Services | Leading Home Healthcare in Uttar Pradesh",
   description:
     "Learn about Medizone Nursing Services - a trusted home healthcare provider in Uttar Pradesh with 5+ years of excellence, 1000+ certified nurses, and 5000+ happy patients. ISO certified and NABH accredited.",
   keywords: [
-    "about medizone nursing",
+    "about medizone nursing services",
     "home healthcare provider",
     "nursing services history",
     "certified nurses Uttar Pradesh",
@@ -66,41 +68,6 @@ const AboutPage = () => {
       areaServed: "Uttar Pradesh",
     },
   };
-
-  const stats = [
-    {
-      icon: <Users className="w-10 h-10" />,
-      number: "15,000+",
-      label: "Happy Patients",
-      color: "from-emerald-500 to-teal-500",
-      description: "Families trust us",
-      growth: "+25% this year",
-    },
-    {
-      icon: <Award className="w-10 h-10" />,
-      number: "20,000+",
-      label: "Expert Nurses & Caregivers",
-      color: "from-blue-500 to-cyan-500",
-      description: "Certified professionals",
-      growth: "All licensed",
-    },
-    {
-      icon: <MapPin className="w-10 h-10" />,
-      number: "40+",
-      label: "Cities Covered",
-      color: "from-purple-500 to-violet-500",
-      description: "Across India",
-      growth: "Expanding daily",
-    },
-    {
-      icon: <Clock className="w-10 h-10" />,
-      number: "24/7",
-      label: "Available",
-      color: "from-orange-500 to-red-500",
-      description: "Emergency ready",
-      growth: "Always on",
-    },
-  ];
 
   const achievements = [
     {
@@ -281,7 +248,7 @@ const AboutPage = () => {
                       <img
                         src="/Images/Sixth.jpg"
                         alt="Healthcare professional"
-                        className="object-cover w-full h-64 transition-transform duration-700 group-hover:scale-110"
+                        className="object-cover w-full h-64 md:h-80 lg:h-[400px] xl:h-[480px] transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/40 to-transparent"></div>
                     </div>
@@ -289,7 +256,7 @@ const AboutPage = () => {
                       <img
                         src="/Images/Eight.jpg"
                         alt="Medical equipment"
-                        className="object-cover w-full h-48 transition-transform duration-700 group-hover:scale-110"
+                        className="object-cover w-full h-48 md:h-60 lg:h-[300px] xl:h-[360px] transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-teal-900/40 to-transparent"></div>
                     </div>
@@ -299,7 +266,7 @@ const AboutPage = () => {
                       <img
                         src="/Images/Seventh.jpg"
                         alt="Patient care"
-                        className="object-cover w-full h-48 transition-transform duration-700 group-hover:scale-110"
+                        className="object-cover w-full h-48 md:h-60 lg:h-[300px] xl:h-[360px] transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-cyan-900/40 to-transparent"></div>
                     </div>
@@ -307,7 +274,7 @@ const AboutPage = () => {
                       <img
                         src="/Images/Fifth.jpg"
                         alt="Healthcare team"
-                        className="object-cover w-full h-64 transition-transform duration-700 group-hover:scale-110"
+                        className="object-cover w-full h-64 md:h-80 lg:h-[400px] xl:h-[480px] transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
                     </div>
@@ -425,16 +392,14 @@ const AboutPage = () => {
                     {milestones.map((milestone, index) => (
                       <div
                         key={index}
-                        className={`flex items-center ${
-                          index % 2 === 0 ? "flex-row" : "flex-row-reverse"
-                        }`}
+                        className={`flex items-center ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"
+                          }`}
                       >
                         <div
-                          className={`w-1/2 ${
-                            index % 2 === 0
-                              ? "pr-8 text-right"
-                              : "pl-8 text-left"
-                          }`}
+                          className={`w-1/2 ${index % 2 === 0
+                            ? "pr-8 text-right"
+                            : "pl-8 text-left"
+                            }`}
                         >
                           <div className="p-8 transition-all duration-300 bg-white border shadow-xl rounded-3xl border-slate-200/50 hover:shadow-2xl group">
                             <div className="flex items-center mb-4 space-x-3">
@@ -603,14 +568,11 @@ const AboutPage = () => {
                 <span>Call Now</span>
               </a>
 
-              <Link
-                href="/contact"
-                className="group bg-[#525fe1] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto"
-              >
+              <BookConsultationButton className="group bg-[#525fe1] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto">
                 <Calendar className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
                 <span>Book Consultation</span>
                 <ArrowRight className="w-4 h-4 transition-transform sm:w-5 sm:h-5 lg:w-6 lg:h-6 group-hover:translate-x-1" />
-              </Link>
+              </BookConsultationButton>
             </div>
 
             <div className="mt-6 text-center sm:mt-8">

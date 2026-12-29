@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   Stethoscope,
   Users,
@@ -330,12 +331,17 @@ const DoctorConsultationPage = () => {
           </div>
         </section>
 
+        {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="doctor-consultation"
+          serviceName="Doctor Consultation"
+        />
+
         {/* CTA Section */}
         <ServiceCTA
           title="Need a Doctor Consultation?"
           description="Get professional medical consultation at home. Our qualified doctors are ready to provide expert care and treatment."
           showBookNow={true}
-          bookNowLink="/contact"
           className="py-16 bg-gradient-to-r from-[#ee7f1a] via-[#525fe1] to-[#1ba3e5]"
         />
 

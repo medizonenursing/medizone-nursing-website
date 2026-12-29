@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 
 export const metadata: Metadata = {
   title:
@@ -353,13 +354,18 @@ const RehabilitationServicesPage = () => {
           </div>
         </section>
 
-                {/* CTA Section */}
+                {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="rehabilitation-services"
+          serviceName="Rehabilitation Services"
+        />
+
+        {/* CTA Section */}
         <ServiceCTA 
           title="Start Your Recovery Journey"
           description="Get professional rehabilitation services to regain independence
               and improve your quality of life."
           showBookNow={true}
-          bookNowLink="/contact"
           className="py-16 bg-gradient-to-r from-[#ee7f1a] via-[#525fe1] to-[#1ba3e5]"
         />
 

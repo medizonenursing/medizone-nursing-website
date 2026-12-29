@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   Monitor,
   Users,
@@ -331,12 +332,17 @@ const ICUSetupAtHomePage = () => {
           </div>
         </section>
 
+        {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="icu-setup-at-home"
+          serviceName="ICU Setup at Home"
+        />
+
         {/* CTA Section */}
         <ServiceCTA
           title="Need ICU Setup at Home?"
           description="Get professional ICU setup services for critical care patients. Our expert team is ready to provide hospital-level care at home."
           showBookNow={true}
-          bookNowLink="/contact"
           className="py-16 bg-gradient-to-r from-[#ee7f1a] via-[#525fe1] to-[#1ba3e5]"
         />
 

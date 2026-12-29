@@ -18,15 +18,19 @@ interface FormData {
 /** Optional: set source for admin (e.g. "Home Page" vs "Contact Page") */
 interface ContactFormProps {
   source?: string;
+  defaultCity?: string;
 }
 
-const ContactForm: React.FC<ContactFormProps> = ({ source = "Contact Page" }) => {
+const ContactForm: React.FC<ContactFormProps> = ({
+  source = "Contact Page",
+  defaultCity = "",
+}) => {
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
     email: "",
     phone: "",
-    city:"",
+    city: defaultCity,
     service: "",
     message: "",
   });
@@ -51,6 +55,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ source = "Contact Page" }) =>
       name: `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim(),
       email: formData.email.trim(),
       phoneNumber: formData.phone.trim(),
+      city: formData.city.trim() || undefined,
       message: formData.message.trim() || undefined,
       source,
       serviceInterest: formData.service ? String(formData.service) : undefined,
@@ -63,7 +68,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ source = "Contact Page" }) =>
         lastName: "",
         email: "",
         phone: "",
-        city: "",
+        city: defaultCity,
         service: "",
         message: "",
       });
@@ -162,7 +167,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ source = "Contact Page" }) =>
             required
             className="w-full px-4 py-3 border border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#ee7f1a] focus:border-transparent font-medium"
           />
-         
+
         </div>
 
         <div>
@@ -181,6 +186,9 @@ const ContactForm: React.FC<ContactFormProps> = ({ source = "Contact Page" }) =>
             <option value="male-nurses">Male/Female Nurses</option>
             <option value="nursing-attendants">Male/Female Nursing Attendants</option>
             <option value="elder-care">Elder/Old & Senior Citizen Takecare</option>
+            <option value="dementia-care">Dementia Care at Home</option>
+            <option value="alzheimers-care">Alzheimer's Care at Home</option>
+            <option value="parkinsons-care">Parkinson's Disease Care at Home</option>
             <option value="physiotherapy">Physiotherapy Service</option>
             <option value="ayahs">Ayahs for Baby/Elder Care</option>
             <option value="baby-care">Baby Care/New Born Baby Care</option>
@@ -237,21 +245,21 @@ const ContactForm: React.FC<ContactFormProps> = ({ source = "Contact Page" }) =>
           </div>
         )}
 
-         <div className="text-sm text-center text-slate-500">
-                  <p>
-                    By submitting this form, you agree to our privacy policy and terms of services
-                  </p>
-                </div>
-                <div className="flex items-center justify-center space-x-2 text-xs sm:space-x-3 lg:space-x-4 text-slate-400">
-                  <div className="flex items-center space-x-1">
-                    <CheckCircle className="w-3 h-3 text-emerald-500" />
-                    <span>Free Consultation</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <CheckCircle className="w-3 h-3 text-emerald-500" />
-                    <span>24/7 Support</span>
-                  </div>
-                </div>
+        <div className="text-sm text-center text-slate-500">
+          <p>
+            By submitting this form, you agree to our privacy policy and terms of services
+          </p>
+        </div>
+        <div className="flex items-center justify-center space-x-2 text-xs sm:space-x-3 lg:space-x-4 text-slate-400">
+          <div className="flex items-center space-x-1">
+            <CheckCircle className="w-3 h-3 text-emerald-500" />
+            <span>Free Consultation</span>
+          </div>
+          <div className="flex items-center space-x-1">
+            <CheckCircle className="w-3 h-3 text-emerald-500" />
+            <span>24/7 Support</span>
+          </div>
+        </div>
       </form>
     </div>
   );

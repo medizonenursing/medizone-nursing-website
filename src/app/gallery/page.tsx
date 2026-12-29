@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { apiUrl } from "@/lib/api";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import Link from "next/link";
 
 interface GalleryImage {
   id: number;
@@ -66,6 +67,13 @@ const GalleryPage = () => {
     has_prev: false,
   });
   const imagesPerPage = 12;
+  const isFirstPageRender = useRef(true);
+  const galleryCategories = categories.filter(
+    (category) => category.name.toLowerCase() !== "all",
+  );
+  const allImagesCount =
+    galleryCategories.reduce((total, category) => total + category.count, 0) ||
+    pagination.total;
 
   // Fetch categories
   useEffect(() => {
@@ -111,6 +119,15 @@ const GalleryPage = () => {
 
     fetchGallery();
   }, [currentPage, selectedCategory, imagesPerPage]);
+
+  // Scroll to top when pagination page changes
+  useEffect(() => {
+    if (isFirstPageRender.current) {
+      isFirstPageRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [currentPage]);
 
   // Remove hardcoded gallery photos - now using dynamic data from API
 
@@ -186,7 +203,24 @@ const GalleryPage = () => {
       <section className="py-12 bg-white border-b border-slate-200">
         <div className="container px-4 mx-auto">
           <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((category, index) => (
+            <button
+              onClick={() => {
+                setSelectedCategory("All");
+                setCurrentPage(1);
+              }}
+              className={`flex items-center space-x-2 px-6 py-3 rounded-2xl text-sm font-bold transition-all ${
+                selectedCategory === "All"
+                  ? "bg-[#ee7f1a] text-white shadow-lg"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              <span>All Images</span>
+              <span className="px-2 py-1 text-xs rounded-full bg-white/20">
+                {allImagesCount}
+              </span>
+            </button>
+
+            {galleryCategories.map((category, index) => (
               <button
                 key={index}
                 onClick={() => {
@@ -438,14 +472,20 @@ const GalleryPage = () => {
               team.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <button className="bg-[#ee7f1a] text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-[#d66a0f] transition-all transform hover:scale-105 flex items-center justify-center space-x-3 shadow-xl">
+              <Link
+                href="/contact"
+                className="bg-[#ee7f1a] text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-[#d66a0f] transition-all transform hover:scale-105 flex items-center justify-center space-x-3 shadow-xl"
+              >
                 <Phone className="w-5 h-5" />
                 <span>Call Now</span>
-              </button>
-              <button className="flex items-center justify-center px-8 py-4 space-x-3 text-lg font-bold transition-all bg-white border-2 shadow-lg border-slate-300 text-slate-700 rounded-2xl hover:bg-slate-50">
+              </Link>
+              <Link
+                href="/contact"
+                className="group bg-[#525fe1] text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base lg:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl w-full sm:w-auto"
+              >
                 <MapPin className="w-5 h-5" />
                 <span>Visit Us</span>
-              </button>
+              </Link>
             </div>
             <div className="mt-8 text-sm text-slate-500">
               <p>

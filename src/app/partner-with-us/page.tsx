@@ -1,6 +1,7 @@
 
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -364,14 +365,20 @@ const PartnerWithUsPage = () => {
                 Join our network of healthcare professionals and be part of our mission to provide exceptional care across Uttar Pradesh.
               </p>
               <div className="flex flex-col justify-center gap-6 sm:flex-row">
-                <button className="flex items-center justify-center px-10 py-5 space-x-3 text-lg font-bold transition-all transform bg-white text-slate-900 rounded-2xl hover:bg-slate-100 hover:scale-105">
+                <Link
+                  href="/"
+                  className="flex items-center justify-center px-10 py-5 space-x-3 text-lg font-bold transition-all transform bg-white text-slate-900 rounded-2xl hover:bg-slate-100 hover:scale-105"
+                >
                   <Mail className="w-6 h-6" />
                   <span>Apply Now</span>
-                </button>
-                <button className="flex items-center justify-center px-10 py-5 space-x-3 text-lg font-bold text-white transition-all border-2 border-white rounded-2xl hover:bg-white hover:text-slate-900">
+                </Link>
+                <Link
+                  href="/contact#contact-form"
+                  className="flex items-center justify-center px-10 py-5 space-x-3 text-lg font-bold text-white transition-all border-2 border-white rounded-2xl hover:bg-white hover:text-slate-900"
+                >
                   <Phone className="w-6 h-6" />
                   <span>Contact Us</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>

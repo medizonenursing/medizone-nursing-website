@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSections from "@/components/PageSections";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   Baby,
   CheckCircle,
@@ -343,7 +344,13 @@ const PediatricCarePage = () => {
           </div>
         </section>
 
-                {/* CTA Section */}
+                {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="pediatric-care"
+          serviceName="Pediatric Care"
+        />
+
+        {/* CTA Section */}
         <ServiceCTA 
           title="Need Pediatric Care for Your Child?"
           description="Contact us today to discuss your child's healthcare needs and get specialized pediatric care at home."

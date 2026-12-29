@@ -126,11 +126,10 @@ const Header: React.FC = () => {
 
       {/* Main navigation */}
       <header
-        className={`sticky top-8 z-40 transition-all duration-500 bg-[#5360e2]/10 backdrop-blur-md border-b border-[#5360e2]/20 shadow-lg${
-          isScrolled
-            ? " bg-white/80 backdrop-blur-xl shadow-2xl border-b border-[#5360e2]/30"
-            : " bg-white/60 backdrop-blur-md"
-        }`}
+        className={`sticky top-8 z-40 transition-all duration-500 bg-[#5360e2]/10 backdrop-blur-md border-b border-[#5360e2]/20 shadow-lg${isScrolled
+          ? " bg-white/80 backdrop-blur-xl shadow-2xl border-b border-[#5360e2]/30"
+          : " bg-white/60 backdrop-blur-md"
+          }`}
         role="banner"
       >
         <nav
@@ -194,9 +193,8 @@ const Header: React.FC = () => {
                 >
                   <span>Services</span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      isServicesOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 transition-transform duration-300 ${isServicesOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ee7f1a] via-[#525fe1] to-[#1ba3e5] transition-all duration-300 group-hover:w-full"></span>
@@ -233,6 +231,12 @@ const Header: React.FC = () => {
                       className="block px-4 py-2 text-slate-700 hover:text-[#ee7f1a] hover:bg-slate-50 transition-colors text-sm"
                     >
                       Ambulance
+                    </a>
+                    <a
+                      href="/services/corporatehealthcheckup"
+                      className="block px-4 py-2 text-slate-700 hover:text-[#ee7f1a] hover:bg-slate-50 transition-colors text-sm"
+                    >
+                      Corporate Health Checkup
                     </a>
                   </div>
                 )}
@@ -356,9 +360,8 @@ const Header: React.FC = () => {
                   >
                     <span>Services</span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${
-                        isMobileServicesOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 transition-transform duration-300 ${isMobileServicesOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -403,6 +406,14 @@ const Header: React.FC = () => {
                         role="menuitem"
                       >
                         Ambulance
+                      </a>
+                      <a
+                        href="/services/corporatehealthcheckup"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="text-slate-700 hover:text-[#ee7f1a] transition-colors font-medium py-2 px-3 rounded-lg hover:bg-slate-50 block text-sm sm:text-base"
+                        role="menuitem"
+                      >
+                        Corporate Health Checkup
                       </a>
                     </div>
                   )}

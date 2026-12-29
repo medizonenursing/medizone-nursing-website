@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServicesSidebar from "@/components/ServicesSidebar";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   CheckCircle,
   Users,
@@ -346,7 +347,13 @@ export default function MedicalEquipmentRentSalePage() {
           </div>
         </section>
 
-                {/* CTA Section */}
+                {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="medical-equipment-rent-sale"
+          serviceName="Medical Equipment Rent & Sales"
+        />
+
+        {/* CTA Section */}
         <ServiceCTA 
           title="Ready to Get Started?"
           description="Contact us today to discuss your healthcare needs and get a

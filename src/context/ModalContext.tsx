@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
+import WelcomeModal from "@/components/WelcomeModal";
 
 interface ModalContextType {
   isModalOpen: boolean;
@@ -29,11 +30,24 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const closeModal = () => {
     setIsModalOpen(false);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("hasSeenWelcomeModal", "true");
+    }
   };
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isModalOpen]);
 
   return (
     <ModalContext.Provider value={{ isModalOpen, openModal, closeModal }}>
       {children}
+      <WelcomeModal isOpen={isModalOpen} onClose={closeModal} />
     </ModalContext.Provider>
   );
 };

@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSections from "@/components/PageSections";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   Shield,
   CheckCircle,
@@ -403,6 +404,12 @@ const CriticalCarePage = () => {
             </div>
           </div>
         </section>
+
+        {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="critical-care"
+          serviceName="Critical Care"
+        />
 
         {/* CTA Section */}
         <ServiceCTA

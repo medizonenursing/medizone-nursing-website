@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import {
   Plane,
@@ -401,6 +402,12 @@ export default function AirAmbulanceServices() {
       </div>
     </div>
   </section>
+
+  {/* FAQ Section */}
+  <ServiceFAQ
+    serviceId="AirAmbulance"
+    serviceName="Air Ambulance"
+  />
 
   {/* CTA */}
   <ServiceCTA

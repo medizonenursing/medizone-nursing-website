@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { submitInquiry } from "@/lib/api";
+import { usePublicLocations } from "@/hooks/usePublicLocations";
 import {
   X,
   Phone,
@@ -28,6 +30,12 @@ import {
   GraduationCap,
   Briefcase,
   ShoppingBag,
+  Trees,
+  Flame,
+  Cpu,
+  Waves,
+  Utensils,
+  BookOpen,
 } from "lucide-react";
 
 interface WelcomeModalProps {
@@ -36,6 +44,7 @@ interface WelcomeModalProps {
 }
 
 const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
+  const cmsLocations = usePublicLocations();
   const [selectedCity, setSelectedCity] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
@@ -48,6 +57,11 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -57,104 +71,29 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
     }
   }, [isOpen]);
 
-  const cities = [
-    {
-      name: "Lucknow",
-      icon: <Landmark className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-blue-500 to-cyan-500",
-      desc: "City of Nawabs",
-    },
-    {
-      name: "Gorakhpur",
-      icon: <Mountain className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-green-500 to-emerald-500",
-      desc: "Gateway to Nepal",
-    },
-    {
-      name: "Kanpur",
-      icon: <Factory className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-purple-500 to-violet-500",
-      desc: "Leather City",
-    },
-    {
-      name: "Allahabad",
-      icon: <Heart className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-pink-500 to-rose-500",
-      desc: "Prayag",
-    },
-    {
-      name: "Noida",
-      icon: <Building2 className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-orange-500 to-red-500",
-      desc: "New Okhla",
-    },
-    {
-      name: "Delhi",
-      icon: <Landmark className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-indigo-500 to-blue-500",
-      desc: "Capital City",
-    },
-    {
-      name: "Greater Noida",
-      icon: <Building className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-teal-500 to-cyan-500",
-      desc: "Industrial Hub",
-    },
-    {
-      name: "Faridabad",
-      icon: <Factory className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-yellow-500 to-orange-500",
-      desc: "Industrial City",
-    },
-    {
-      name: "Ghaziabad",
-      icon: <Building2 className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-red-500 to-pink-500",
-      desc: "Gateway City",
-    },
-    {
-      name: "Gurgaon",
-      icon: <Briefcase className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-blue-500 to-indigo-500",
-      desc: "Cyber City",
-    },
-    {
-      name: "Dehradun",
-      icon: <Mountain className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-green-500 to-teal-500",
-      desc: "Valley City",
-    },
-    {
-      name: "Mohali",
-      icon: <TreePine className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-purple-500 to-pink-500",
-      desc: "Garden City",
-    },
-    {
-      name: "Mumbai",
-      icon: <Plane className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-orange-500 to-yellow-500",
-      desc: "City of Dreams",
-    },
-    {
-      name: "Nagpur",
-      icon: <Train className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-red-500 to-orange-500",
-      desc: "Orange City",
-    },
-    {
-      name: "Chandigarh",
-      icon: <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />,
-      color: "from-blue-500 to-purple-500",
-      desc: "City Beautiful",
-    },
+  const palette = [
+    { icon: <Landmark className="w-5 h-5 sm:w-6 sm:h-6" />, color: "from-blue-500 to-cyan-500" },
+    { icon: <Mountain className="w-5 h-5 sm:w-6 sm:h-6" />, color: "from-green-500 to-emerald-500" },
+    { icon: <Factory className="w-5 h-5 sm:w-6 sm:h-6" />, color: "from-purple-500 to-violet-500" },
+    { icon: <Heart className="w-5 h-5 sm:w-6 sm:h-6" />, color: "from-pink-500 to-rose-500" },
+    { icon: <Building2 className="w-5 h-5 sm:w-6 sm:h-6" />, color: "from-orange-500 to-red-500" },
+    { icon: <Building className="w-5 h-5 sm:w-6 sm:h-6" />, color: "from-teal-500 to-cyan-500" },
   ];
+  const cities = cmsLocations.map((loc, i) => ({
+    name: loc.displayName || loc.name,
+    icon: palette[i % palette.length].icon,
+    color: palette[i % palette.length].color,
+    desc: loc.state,
+  }));
 
   const services = [
     "Patient Care At Home",
     "Male/Female Nurses",
     "Male/Female Nursing Attendants",
     "Elder/Old & Senior Citizen Takecare",
+    "Dementia Care at Home",
+    "Alzheimer's Care at Home",
+    "Parkinson's Disease Care at Home",
     "Physiotherapy Service",
     "Ayahs for Baby/Elder Care",
     "Baby Care/New Born Baby Care",
@@ -188,6 +127,7 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
       name: formData.name.trim(),
       email: formData.email.trim(),
       phoneNumber: formData.phone.trim(),
+      city: selectedCity.trim() || undefined,
       message: formData.message.trim() || undefined,
       source: "Homepage - Welcome Modal",
       serviceInterest: formData.service ? String(formData.service) : undefined,
@@ -217,18 +157,19 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
     setSelectedCity("");
   };
 
-  if (!isOpen && !isVisible) return null;
+  if (!mounted || (!isOpen && !isVisible)) return null;
 
-  return (
+  return createPortal(
     <div
-      className={`fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 transition-opacity duration-300 ${
-        isOpen ? "opacity-100" : "opacity-0"
-      }`}
+      className={`fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] flex items-center justify-center p-2 sm:p-4 transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"
+        }`}
+      style={{ zIndex: 9999 }}
+      role="dialog"
+      aria-modal="true"
     >
       <div
-        className={`bg-white rounded-2xl sm:rounded-3xl w-full max-w-sm sm:max-w-2xl lg:max-w-4xl max-h-[90vh] sm:max-h-[85vh] overflow-hidden shadow-2xl transform transition-all duration-300 ${
-          isOpen ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
-        }`}
+        className={`bg-white rounded-2xl sm:rounded-3xl w-full max-w-sm sm:max-w-2xl lg:max-w-4xl max-h-[90vh] sm:max-h-[85vh] overflow-hidden shadow-2xl transform transition-all duration-300 ${isOpen ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+          }`}
       >
         {/* Header */}
         <div className="relative p-3 sm:p-4 lg:p-6 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white">
@@ -457,7 +398,8 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

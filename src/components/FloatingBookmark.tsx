@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import { Bookmark, Calendar, X } from "lucide-react";
+import BookConsultationButton from "@/components/BookConsultationButton";
 
 const FloatingBookmark: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -37,13 +37,13 @@ const FloatingBookmark: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <Link
-              href="/contact"
+            <BookConsultationButton
+              onClick={() => setIsExpanded(false)}
               className="flex items-center space-x-3 w-full bg-[#525fe1] text-white px-4 py-3 rounded-xl font-semibold text-sm hover:bg-[#4248c9] transition-all transform hover:scale-105 shadow-lg"
             >
               <Calendar className="w-4 h-4" />
               <span>Book Consultation</span>
-            </Link>
+            </BookConsultationButton>
 
             <a
               href="tel:+918739077780"

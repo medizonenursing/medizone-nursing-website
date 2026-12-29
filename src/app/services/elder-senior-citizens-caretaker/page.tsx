@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ServicesSidebar from "@/components/ServicesSidebar";
 import ServiceCTA from "@/components/ServiceCTA";
+import ServiceFAQ from "@/components/ServiceFAQ";
 import {
   CheckCircle,
   Users,
@@ -310,6 +311,12 @@ export default function ElderSeniorCitizensCaretakerPage() {
             </div>
           </div>
         </section>
+
+        {/* FAQ Section */}
+        <ServiceFAQ
+          serviceId="elder-senior-citizens-caretaker"
+          serviceName="Elderly Care Services"
+        />
 
         {/* CTA Section */}
         <ServiceCTA

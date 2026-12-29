@@ -4,7 +4,6 @@ import {
   Heart,
   Home,
   Stethoscope,
-  Pill,
   Users,
   Baby,
   Activity,
@@ -17,277 +16,58 @@ import {
   Zap,
   Syringe,
   Microscope,
-  Bed,
-  Thermometer,
-  Brain,
-  Eye,
-  Bone,
   UserCheck,
   Monitor,
-  Phone,
-  MapPin,
-  UserCheck2,
-  ShieldAlert,
-  SyringeIcon,
-  HeartIcon,
-  StethoscopeIcon,
-  ZapIcon,
+  User,
   Droplets,
- 
+  Droplet,
+  HeartPulse,
+  Scissors,
+  Wind,
+  Package,
+  FlaskConical,
+  ShieldAlert,
+  Brain,
 } from "lucide-react";
+import { homeServices } from "@/data/homeServices";
 
+const iconMap: Record<string, React.ReactNode> = {
+  Home: <Home className="w-6 h-6 sm:w-8 sm:h-8" />,
+  UserCheck: <UserCheck className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Users: <Users className="w-6 h-6 sm:w-8 sm:h-8" />,
+  User: <User className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Baby: <Baby className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Activity: <Activity className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Syringe: <Syringe className="w-6 h-6 sm:w-8 sm:h-8" />,
+  FlaskConical: <FlaskConical className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Package: <Package className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Wind: <Wind className="w-6 h-6 sm:w-8 sm:h-8" />,
+  HeartPulse: <HeartPulse className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Scissors: <Scissors className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Monitor: <Monitor className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Stethoscope: <Stethoscope className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Droplet: <Droplet className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Droplets: <Droplets className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Microscope: <Microscope className="w-6 h-6 sm:w-8 sm:h-8" />,
+  ShieldAlert: <ShieldAlert className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Heart: <Heart className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Zap: <Zap className="w-6 h-6 sm:w-8 sm:h-8" />,
+  Brain: <Brain className="w-6 h-6 sm:w-8 sm:h-8" />,
+};
+
+const colorCycle = [
+  { color: "text-[#1ba3e5]", bgColor: "bg-[#1ba3e5]/10" },
+  { color: "text-[#ee7f1a]", bgColor: "bg-[#ee7f1a]/10" },
+  { color: "text-[#525fe1]", bgColor: "bg-[#525fe1]/10" },
+];
 
 const Services: React.FC = () => {
-  const services = [
-    {
-      icon:  <Heart className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Patient Care At Home",
-      description:
-        "Professional nursing care in the comfort of your home with personalized treatment plans.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/patient-care-at-home",
-    },
-    {
-      icon: <Home className="w-6 h-6 text-blue-500" />,
-      title: "Male/Female Nurses",
-      description:
-        "Skilled male and female nurses providing compassionate care tailored to patient preferences.",
-      color: "text-[#ee7f1a]",
-      bgColor: "bg-[#ee7f1a]/10",
-      link: "/services/male-female-nurses",
-    },
-    {
-      icon: <Stethoscope className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Nursing Attendants/ Caregivers",
-      description:
-        "Professional nursing attendants for daily care, medication management, and health monitoring.",
-      color: "text-[#525fe1]",
-      bgColor: "bg-[#525fe1]/10",
-      link: "/services/male-female-nursing-attendants",
-    },
-    {
-      icon: <Pill className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Elderly Care Services",
-      description:
-        "Comprehensive care for senior citizens including medication management and daily assistance.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/elder-senior-citizens-caretaker",
-    },
-    {
-      icon: <Baby className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Mother & Baby Care Services",
-      description:
-        "Specialized newborn and infant care with experienced pediatric nursing professionals.",
-      color: "text-[#ee7f1a]",
-      bgColor: "bg-[#ee7f1a]/10",
-      link: "/services/baby-care-newborn",
-    },
-    {
-      icon: <Activity className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Physiotherapy & Rehabilitation Services",
-      description:
-        "Professional physiotherapy services for rehabilitation and physical therapy needs. Comprehensive rehabilitation programs for recovery and physical therapy needs.",
-      color: "text-[#525fe1]",
-      bgColor: "bg-[#525fe1]/10",
-      link: "/services/physiotherapy",
-    },
-    {
-      icon: <Zap className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Injection/IV Infusion & more on Call Services",
-      description:
-        "Professional injection and IV infusion services available on call for your convenience.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/injection-on-call",
-    },
-    {
-      icon: <Shield className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Lab Tests",
-      description:
-        "Comprehensive laboratory testing services with home sample collection and quick results.",
-      color: "text-[#ee7f1a]",
-      bgColor: "bg-[#ee7f1a]/10",
-      link: "/services/lab-tests",
-    },
-    {
-      icon: <Award className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Medical Equipments Rent & Sales",
-      description:
-        "Rental and sales of medical equipment for home healthcare needs with professional support.",
-      color: "text-[#525fe1]",
-      bgColor: "bg-[#525fe1]/10",
-      link: "/services/medical-equipment-rent-sale",
-    },
-    {
-      icon: <Syringe className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Tracheostomy Care Nurses",
-      description:
-        "Specialized nursing care for tracheostomy patients with experienced healthcare professionals.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/tracheostomy-care-nurses",
-    },
-    {
-      icon: <Microscope className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Critical Care",
-      description:
-        "Intensive care services for critically ill patients with advanced medical monitoring.",
-      color: "text-[#ee7f1a]",
-      bgColor: "bg-[#ee7f1a]/10",
-      link: "/services/critical-care",
-    },
-    {
-      icon: <Bed className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Post Operative Care",
-      description:
-        "Comprehensive post-surgery care and recovery support in the comfort of your home.",
-      color: "text-[#525fe1]",
-      bgColor: "bg-[#525fe1]/10",
-      link: "/services/post-operative-care",
-    },
-    {
-      icon: <Baby className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Pediatric Care",
-      description:
-        "Specialized healthcare services for children and adolescents with pediatric expertise.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/pediatric-care",
-    },   
-    {
-      icon: <Monitor className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "ICU Setup at Home",
-      description:
-        "Complete ICU setup and monitoring services for critical care patients at home.",
-      color: "text-[#525fe1]",
-      bgColor: "bg-[#525fe1]/10",
-      link: "/services/icu-setup-at-home",
-    },
-    {
-      icon: <UserCheck2 className="w-6 h-6 sm:w-8 sm:h-8" />,
-      title: "Doctor Consultation",
-      description:
-        "Professional doctor consultations and medical advice from experienced physicians.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/doctor-consultation",
-    },
-
-
-
-
-
-
-
-
-
-     {
-      icon: <Activity className="w-10 h-10" />,
-      title: "Blood Tests",
-      description:
-        "Comprehensive blood analysis including CBC, lipid profile, diabetes screening, and more.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/doctor-consultation",
-    },
-    {
-      icon: <Droplets  className="w-10 h-10" />,
-      title: "Urine Tests",
-      description:
-        "Urine analysis for kidney function, diabetes, and urinary tract infections.",
-      color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/doctor-consultation",
-    },
-    {
-      icon: <Heart className="w-10 h-10" />,
-      title: "Cardiac Tests",
-      description:
-        "Heart health screening and monitoring tests for cardiovascular health.",
-       color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/doctor-consultation",
-    },
-    {
-      icon: <Microscope className="w-10 h-10" />,
-      title: "Microbiology Tests",
-      description:
-        "Bacterial and viral infection detection through various diagnostic methods.",
-       color: "text-[#1ba3e5]",
-      bgColor: "bg-[#1ba3e5]/10",
-      link: "/services/doctor-consultation",
-    },
-    
-
-  {
-    title: "Wound & Bed Sore Dressing",
-    description:
-      "Professional wound care and bed sore treatment by certified nurses. We provide sterile dressing changes, wound assessment, and infection prevention.",
-       icon: <ShieldAlert className="w-6 h-6 sm:w-8 sm:h-8" />,
-       color: "text-[#ee7f1a]",
-       bgColor: "bg-[#ee7f1a]/10",
-        link: "/services/on-call-services",
-  },
-  {
-     title: "Injection & Drip Service",
-    description:
-      "Safe administration of injections, IV drips, and medication delivery at home. Our qualified nurses ensure proper technique and patient comfort.",
-      icon: <SyringeIcon className="w-6 h-6 sm:w-8 sm:h-8" />,
-       color: "text-[#ee7f1a]",
-       bgColor: "bg-[#ee7f1a]/10",
-        link: "/services/on-call-services",
-   
-  },
-  {
-       title: "Tracheostomy Tube Change",
-    description:
-      "Expert tracheostomy care including tube changes, cleaning, and maintenance. Our specialized nurses ensure patient safety and comfort.",
-    image: "/Images/tracheostomy-care.jpg",
-   icon: <HeartIcon className="w-6 h-6 sm:w-8 sm:h-8" />, 
-       color: "text-[#ee7f1a]",
-       bgColor: "bg-[#ee7f1a]/10",
-        link: "/services/on-call-services",
-   
-  },
-  {
-    title: "Ryle's Tube Change",
-    description:
-      "Professional nasogastric tube insertion and replacement services. We ensure proper placement and patient comfort during the procedure.",
-    image: "/Images/ryles-tube.jpg",
-     icon:  <Stethoscope className="w-6 h-6" />,
-       color: "text-[#ee7f1a]",
-       bgColor: "bg-[#ee7f1a]/10",
-       link: "/services/on-call-services",
-   
-  },
-  {
-    title: "Urine Catheter Change",
-    description:
-      "Sterile urinary catheter insertion and replacement services. Our nurses ensure proper technique and infection prevention.",
-      image: "/Images/catheter-change.jpg",
-       icon: <Zap className="w-6 h-6" />,
-       color: "text-[#ee7f1a]",
-       bgColor: "bg-[#ee7f1a]/10",
-        link: "/services/on-call-services",
-   
-  },
-  {
-    title: "Cannulation Insertion",
-    description:
-      "Professional IV cannula insertion for medication administration and fluid therapy. We ensure minimal discomfort and proper placement.",
-    image: "/Images/cannulation.jpg",
-   icon: <Syringe className="w-6 h-6" />,
-       color: "text-[#ee7f1a]",
-       bgColor: "bg-[#ee7f1a]/10",
-        link: "/services/on-call-services",
-  
-     },
-
-    
-  ];
-
+  const services = homeServices.map((service, index) => ({
+    ...service,
+    icon: iconMap[service.icon] || <Heart className="w-6 h-6 sm:w-8 sm:h-8" />,
+    link: service.url,
+    ...colorCycle[index % colorCycle.length],
+  }));
 
   const specialties = [
     {
@@ -363,18 +143,12 @@ const Services: React.FC = () => {
 
         <div className="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 sm:gap-6 sm:mb-12">
           {services.map((service, index) => (
-            <Link href={service.link} key={index}>
+            <Link href={service.link} key={service.id || index}>
               <div className="p-4 transition-all duration-300 transform bg-white border border-gray-100 shadow-lg cursor-pointer group rounded-2xl sm:p-6 hover:shadow-xl hover:-translate-y-2 object-cover h-full flex flex-col">
                 <div
                   className={`${service.bgColor} w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300`}
                 >
-                  <div className={service.color}>
-  {service.icon
-    ? React.isValidElement(service.icon)
-      ? service.icon
-      : <p>Not Available</p>
-    : null}
-</div>
+                  <div className={service.color}>{service.icon}</div>
                 </div>
 
                 <h3 className="mb-2 text-base font-bold text-gray-900 sm:text-lg sm:mb-3 ">
@@ -394,7 +168,6 @@ const Services: React.FC = () => {
           ))}
         </div>
 
-        
         <div className="text-center">
           <Link href="/services">
             <button className="group bg-[#525fe1] text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:bg-[#4248c9] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 sm:space-x-3 shadow-lg hover:shadow-xl mx-auto">
