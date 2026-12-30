@@ -357,7 +357,7 @@ const Footer: React.FC = () => {
                 </p>
               </div>
               <div className="flex items-center space-x-3 sm:space-x-4">
-                <div className="text-xs text-gray-500">
+                {/* <div className="text-xs text-gray-500">
                   Developed by{" "}
                   <a
                     href="https://neptastic.in"
@@ -367,7 +367,7 @@ const Footer: React.FC = () => {
                   >
                     Neptastic Creative Hub
                   </a>
-                </div>
+                </div> */}
                 <button
                   onClick={scrollToTop}
                   className="bg-[#1ba3e5] text-white w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-all transform hover:scale-110 shadow-lg hover:shadow-[#1ba3e5]/50"
